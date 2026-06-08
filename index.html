@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5a0f23" />
+  <meta name="description" content="Lenana School — Nihil Praeter Optimum. Founded 1949. Kenya's premier national school, formerly the Duke of York School. Nothing but the best." />
+  <title>Lenana School | Nihil Praeter Optimum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════════════════════
+       DESIGN TOKENS — LENANA SCHOOL PREMIUM IDENTITY v3
+    ═══════════════════════════════════════════════════════════ */
+    :root {
+      --bg:           #08060a;
+      --bg-2:         #0d0910;
+      --bg-3:         #120d15;
+      --maroon:       #6b1028;
+      --maroon-2:     #8b1a35;
+      --maroon-3:     #aa2445;
+      --maroon-lt:    #c44060;
+      --gold:         #c8993a;
+      --gold-2:       #ddb95a;
+      --gold-3:       #f0d080;
+      --gold-glow:    rgba(200,153,58,.18);
+      --maroon-glow:  rgba(107,16,40,.22);
+      --text:         #f5eef0;
+      --text-2:       #c8b8be;
+      --muted:        rgba(245,238,240,.60);
+      --subtle:       rgba(245,238,240,.35);
+      --line:         rgba(255,255,255,.09);
+      --line-2:       rgba(255,255,255,.05);
+      --glass:        rgba(255,255,255,.055);
+      --glass-2:      rgba(255,255,255,.035);
+      --shadow-sm:    0 4px 20px rgba(0,0,0,.35);
+      --shadow:       0 20px 60px rgba(0,0,0,.45);
+      --shadow-lg:    0 40px 100px rgba(0,0,0,.55);
+      --r:            20px;
+      --r-lg:         28px;
+      --r-xl:         36px;
+      --max:          1260px;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'DM Sans', system-ui, sans-serif;
+      --font-mono:    'DM Mono', 'Courier New', monospace;
+    }
+
+    /* RESET */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body); color: var(--text); background: var(--bg);
+      overflow-x: hidden; min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse 80% 40% at 50% 0%, rgba(107,16,40,.28), transparent),
+        radial-gradient(ellipse 60% 30% at 100% 80%, rgba(200,153,58,.09), transparent),
+        radial-gradient(ellipse 50% 60% at 0% 50%, rgba(107,16,40,.10), transparent);
+    }
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .4; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    ::selection { background: rgba(200,153,58,.3); color: var(--text); }
+
+    /* LAYOUT */
+    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .section    { padding: 110px 0; position: relative; overflow: hidden; }
+    .sr         { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+    /* SCROLL REVEAL */
+    [data-reveal] {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);
+    }
+    [data-reveal].in { opacity: 1; transform: none; }
+    [data-reveal][data-delay="1"] { transition-delay: .1s; }
+    [data-reveal][data-delay="2"] { transition-delay: .2s; }
+    [data-reveal][data-delay="3"] { transition-delay: .3s; }
+    [data-reveal][data-delay="4"] { transition-delay: .4s; }
+    [data-reveal][data-delay="5"] { transition-delay: .5s; }
+    [data-reveal][data-delay="6"] { transition-delay: .6s; }
+
+    /* GLASS CARD */
+    .glass { background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.03)); border: 1px solid var(--line); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+    .card {
+      border-radius: var(--r-lg); padding: 28px;
+      background: linear-gradient(160deg, rgba(255,255,255,.065), rgba(255,255,255,.025));
+      border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      transition: transform .3s cubic-bezier(.16,1,.3,1), border-color .3s ease, box-shadow .3s ease;
+      position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(200,153,58,.06), transparent 60%);
+      opacity: 0; transition: opacity .3s ease; pointer-events: none;
+    }
+    .card:hover { transform: translateY(-6px); border-color: rgba(200,153,58,.22); box-shadow: var(--shadow); }
+    .card:hover::before { opacity: 1; }
+    .card h3 { font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; letter-spacing: -.01em; margin-bottom: 10px; }
+    .card p  { color: var(--muted); line-height: 1.75; font-size: .95rem; }
+
+    /* PILL & BADGE */
+    .pill { display: inline-flex; align-items: center; gap: .5rem; padding: .5rem 1rem; border-radius: 999px; font-size: .85rem; font-weight: 500; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.06); color: var(--text-2); }
+    .pill.gold { border-color: rgba(200,153,58,.3); background: rgba(200,153,58,.1); color: var(--gold-3); }
+    .pill.maroon { border-color: rgba(170,36,69,.4); background: rgba(107,16,40,.3); color: #f0a0b0; }
+    .dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--gold-2); box-shadow: 0 0 12px rgba(200,153,58,.8); flex-shrink: 0; }
+    .dot.live { animation: blink 1.6s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .badge { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .75rem; border-radius: 8px; font-size: .78rem; font-weight: 600; font-family: var(--font-mono); letter-spacing: .04em; text-transform: uppercase; }
+    .badge.gold { background: rgba(200,153,58,.15); border: 1px solid rgba(200,153,58,.3); color: var(--gold-2); }
+    .badge.maroon { background: rgba(107,16,40,.3); border: 1px solid rgba(170,36,69,.35); color: #f090a8; }
+    .badge.blue  { background: rgba(60,100,200,.15); border: 1px solid rgba(80,120,220,.3); color: #9ab8f8; }
+    .badge.green { background: rgba(40,180,100,.12); border: 1px solid rgba(40,180,100,.3); color: #6ee7a8; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+      padding: .85rem 1.6rem; border-radius: 999px; border: none; cursor: pointer;
+      font-family: var(--font-body); font-weight: 600; font-size: .95rem;
+      transition: transform .25s cubic-bezier(.16,1,.3,1), box-shadow .25s ease, background .25s ease;
+      position: relative; overflow: hidden;
+    }
+    .btn::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,.06); opacity: 0; transition: opacity .2s ease; border-radius: inherit; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:hover::after { opacity: 1; }
+    .btn:active { transform: translateY(0); }
+    .btn-primary { background: linear-gradient(135deg, var(--maroon-2), var(--maroon-lt)); color: #fff; box-shadow: 0 8px 30px rgba(107,16,40,.35); }
+    .btn-primary:hover { box-shadow: 0 12px 40px rgba(107,16,40,.5); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-2)); color: #1a0e00; box-shadow: 0 8px 30px rgba(200,153,58,.3); }
+    .btn-gold:hover { box-shadow: 0 14px 44px rgba(200,153,58,.5); }
+    .btn-ghost { background: rgba(255,255,255,.05); color: var(--text); border: 1px solid rgba(255,255,255,.12); }
+    .btn-ghost:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.2); }
+    .btn-sm { padding: .6rem 1.15rem; font-size: .88rem; }
+    .btn-icon { padding: .85rem; }
+
+    /* PLACEHOLDER */
+    .placeholder { border-radius: var(--r); border: 1px dashed rgba(255,255,255,.12); background: linear-gradient(135deg, rgba(255,255,255,.025), rgba(255,255,255,.06)); display: grid; place-items: center; min-height: 160px; text-align: center; padding: 24px; color: var(--subtle); font-size: .88rem; line-height: 1.6; position: relative; overflow: hidden; }
+    .placeholder::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(255,255,255,.015) 0px, rgba(255,255,255,.015) 1px, transparent 1px, transparent 20px); }
+    .placeholder strong { display: block; color: var(--text-2); font-size: 1rem; margin-bottom: 4px; font-weight: 600; }
+    .placeholder .ph-icon { font-size: 2rem; margin-bottom: 8px; opacity: .4; }
+
+    /* SECTION HEADERS */
+    .sec-head { margin-bottom: 60px; }
+    .sec-head .eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--font-mono); font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 16px; }
+    .sec-head .eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+    .sec-head h2 { font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3.8rem); font-weight: 600; line-height: 1.05; letter-spacing: -.02em; }
+    .sec-head p { color: var(--muted); max-width: 56ch; line-height: 1.8; margin-top: 14px; font-size: 1rem; }
+    .sec-head.centered { text-align: center; }
+    .sec-head.centered p { margin-inline: auto; }
+
+    /* GRID HELPERS */
+    .g { display: grid; gap: 20px; }
+    .g-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .g-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .g-4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--line) 30%, var(--line) 70%, transparent); }
+
+    /* ──── ENHANCED ANIMATIONS ──── */
+    @keyframes shimmer { 0%{background-position:-200% center} 100%{background-position:200% center} }
+    @keyframes float   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    @keyframes pulse-ring { 0%{transform:scale(1);opacity:.6} 100%{transform:scale(2.2);opacity:0} }
+    @keyframes spin-slow { to{transform:rotate(360deg)} }
+    @keyframes gradient-x { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+
+    .shimmer-text {
+      background: linear-gradient(90deg, var(--gold-2) 0%, var(--gold-3) 40%, var(--gold-2) 80%, var(--gold-3) 100%);
+      background-size: 200% auto; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; animation: shimmer 3s linear infinite;
+    }
+
+    /* ═══════════════════════════════════════════════════════════
+       INTRO / CINEMATIC LOADER
+    ═══════════════════════════════════════════════════════════ */
+    #intro { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; overflow: hidden; background: #0d0408; }
+    .intro-bg { position: absolute; inset: 0; background: radial-gradient(circle at 30% 30%, rgba(107,16,40,.55), transparent 50%), radial-gradient(circle at 70% 70%, rgba(200,153,58,.18), transparent 45%), radial-gradient(circle at 80% 10%, rgba(140,25,55,.3), transparent 35%), linear-gradient(135deg, #1a0610 0%, #0d0408 45%, #160b10 100%); }
+    .intro-orb { position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; }
+    .intro-orb.o1 { width: 55vmax; height: 55vmax; left: -15%; top: -20%; background: radial-gradient(circle, rgba(107,16,40,.65), transparent 65%); animation: introOrb1 12s ease-in-out infinite alternate; }
+    .intro-orb.o2 { width: 40vmax; height: 40vmax; right: -10%; bottom: -15%; background: radial-gradient(circle, rgba(200,153,58,.28), transparent 60%); animation: introOrb2 9s ease-in-out infinite alternate; }
+    .intro-orb.o3 { width: 25vmax; height: 25vmax; left: 40%; top: 60%; background: radial-gradient(circle, rgba(170,36,69,.4), transparent 65%); animation: introOrb3 7s ease-in-out infinite alternate; }
+    @keyframes introOrb1 { from{transform:translate(0,0) scale(1)} to{transform:translate(4%,3%) scale(1.1)} }
+    @keyframes introOrb2 { from{transform:translate(0,0) scale(1)} to{transform:translate(-3%,-4%) scale(1.08)} }
+    @keyframes introOrb3 { from{transform:translate(0,0) scale(1)} to{transform:translate(5%,-5%) scale(1.12)} }
+    #intro-canvas { position: absolute; inset: 0; pointer-events: none; }
+    .intro-card { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 20px; opacity: 0; animation: introCardFade 1s ease forwards .4s; }
+    @keyframes introCardFade { to { opacity: 1; } }
+    .logo-orbit-wrap { position: relative; width: 180px; height: 180px; display: grid; place-items: center; margin-bottom: 28px; }
+    .orbit-ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid transparent; }
+    .orbit-ring.r1 { border-color: rgba(200,153,58,.3); border-top-color: var(--gold-2); animation: spinOrbit 2s linear infinite; }
+    .orbit-ring.r2 { inset: -16px; border-color: rgba(255,255,255,.08); border-right-color: rgba(200,153,58,.5); animation: spinOrbit 3.5s linear infinite reverse; }
+    .orbit-ring.r3 { inset: -32px; border-color: rgba(107,16,40,.35); border-bottom-color: rgba(170,36,69,.6); animation: spinOrbit 6s linear infinite; }
+    .orbit-dot { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--gold-2); box-shadow: 0 0 12px rgba(200,153,58,.9); }
+    .orbit-dot.d1 { top: 0; left: 50%; transform: translate(-50%,-50%); animation: orbitD1 2s linear infinite; }
+    @keyframes spinOrbit { to { transform: rotate(360deg); } }
+    @keyframes orbitD1 { to { transform: translate(-50%,-50%) rotate(360deg); } }
+    .intro-logo-img { width: 110px; height: 110px; object-fit: contain; position: relative; z-index: 2; animation: logoPulse 2.5s ease-in-out infinite; filter: drop-shadow(0 0 30px rgba(200,153,58,.25)); }
+    @keyframes logoPulse { 0%,100%{transform:scale(1);filter:drop-shadow(0 0 20px rgba(200,153,58,.2))} 50%{transform:scale(1.03);filter:drop-shadow(0 0 40px rgba(200,153,58,.45))} }
+    .intro-school-name { font-family: var(--font-mono); font-size: .78rem; letter-spacing: .35em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 10px; opacity: .85; }
+    .intro-motto { font-family: var(--font-display); font-size: clamp(2.2rem, 7vw, 5rem); font-weight: 700; line-height: .95; letter-spacing: -.03em; color: var(--text); text-shadow: 0 0 80px rgba(200,153,58,.25); }
+    .intro-motto span { color: var(--gold-2); }
+    .intro-subtitle { color: var(--muted); font-size: .95rem; margin-top: 12px; font-style: italic; font-family: var(--font-display); }
+    .intro-progress-wrap { width: min(400px, 80vw); margin-top: 40px; display: flex; flex-direction: column; gap: 8px; }
+    .intro-progress-label { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .06em; color: var(--subtle); text-transform: uppercase; }
+    .intro-progress-track { height: 2px; background: rgba(255,255,255,.08); border-radius: 999px; overflow: hidden; }
+    .intro-progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--maroon-3), var(--gold-2)); animation: progressFill 2.6s cubic-bezier(.4,0,.2,1) forwards .5s; box-shadow: 0 0 10px rgba(200,153,58,.6); }
+    @keyframes progressFill { to { width: 100%; } }
+    #intro.fade-out { opacity: 0; transform: scale(1.04); pointer-events: none; transition: opacity .9s cubic-bezier(.4,0,.2,1), transform .9s cubic-bezier(.4,0,.2,1); }
+
+    /* ═══════════════════════════════════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════════════════════════════════ */
+    #nav { position: fixed; top: 0; left: 0; right: 0; z-index: 900; padding: 14px 0; transition: padding .3s ease; }
+    #nav.scrolled { padding: 8px 0; }
+    #nav.scrolled .nav-inner { background: rgba(8,6,10,.86); border-color: rgba(255,255,255,.1); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 20px; border-radius: 999px; background: rgba(8,6,10,.55); border: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); transition: background .3s ease, border-color .3s ease, box-shadow .3s ease; }
+    .brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-img { width: 38px; height: 38px; object-fit: contain; border-radius: 10px; filter: drop-shadow(0 0 8px rgba(200,153,58,.2)); }
+    .brand-text strong { display: block; font-weight: 700; font-size: .95rem; letter-spacing: -.01em; line-height: 1.1; }
+    .brand-text span { display: block; font-size: .72rem; color: var(--gold-2); letter-spacing: .1em; font-family: var(--font-mono); text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-links a { padding: .55rem .85rem; border-radius: 999px; font-size: .875rem; font-weight: 500; color: var(--muted); transition: color .2s ease, background .2s ease; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); background: rgba(255,255,255,.07); }
+    .nav-links a.active { color: var(--gold-2); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; border-radius: 10px; background: none; border: none; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: .3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .nav-drawer { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 800; background: rgba(8,6,10,.97); backdrop-filter: blur(30px); flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 20px; }
+    .nav-drawer.open { display: flex; }
+    .nav-drawer a { font-family: var(--font-display); font-size: 2rem; font-weight: 600; color: var(--text-2); transition: color .2s ease; padding: 4px 0; }
+    .nav-drawer a:hover { color: var(--gold-2); }
+
+    /* ═══════════════════════════════════════════════════════════
+       HERO
+    ═══════════════════════════════════════════════════════════ */
+    #home { min-height: 100vh; padding-top: 120px; padding-bottom: 80px; display: flex; align-items: center; position: relative; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .hero-grid-lines { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px); background-size: 80px 80px; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent); }
+    .hero-orb-1 { position: absolute; width: 700px; height: 700px; border-radius: 50%; left: -200px; top: -200px; background: radial-gradient(circle, rgba(107,16,40,.35), transparent 65%); filter: blur(80px); animation: heroOrb 14s ease-in-out infinite alternate; }
+    .hero-orb-2 { position: absolute; width: 500px; height: 500px; border-radius: 50%; right: -100px; bottom: -100px; background: radial-gradient(circle, rgba(200,153,58,.2), transparent 60%); filter: blur(100px); animation: heroOrb 10s ease-in-out infinite alternate reverse; }
+    .hero-orb-3 { position: absolute; width: 300px; height: 300px; border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%,-50%); background: radial-gradient(circle, rgba(170,36,69,.15), transparent 60%); filter: blur(60px); animation: heroOrb 8s ease-in-out infinite alternate; }
+    @keyframes heroOrb { from{transform:translate(0,0) scale(1)} to{transform:translate(40px,30px) scale(1.1)} }
+    .hero-content { position: relative; z-index: 2; width: 100%; }
+    .hero-layout { display: grid; grid-template-columns: 1.1fr .9fr; gap: 60px; align-items: center; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--font-mono); font-size: .78rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 20px; }
+    .hero-eyebrow-line { width: 30px; height: 1px; background: var(--gold); }
+    h1.hero-title { font-family: var(--font-display); font-size: clamp(2.8rem, 5.5vw, 6rem); font-weight: 700; line-height: .96; letter-spacing: -.04em; margin-bottom: 24px; }
+    h1.hero-title em { font-style: italic; color: var(--gold-2); }
+    .hero-sub { color: var(--muted); font-size: 1.05rem; line-height: 1.8; max-width: 50ch; margin-bottom: 36px; }
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
+    .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .hero-panel { border-radius: var(--r-xl); background: linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02)); border: 1px solid var(--line); box-shadow: var(--shadow-lg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); padding: 28px; position: relative; overflow: hidden; min-height: 520px; display: flex; flex-direction: column; justify-content: space-between; }
+    .hero-panel::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 100% 0%, rgba(200,153,58,.15), transparent 50%), radial-gradient(circle at 0% 100%, rgba(107,16,40,.3), transparent 55%); pointer-events: none; }
+    .panel-logo-area { display: flex; align-items: center; justify-content: center; padding: 30px 0; }
+    .panel-logo { width: 120px; height: 120px; object-fit: contain; filter: drop-shadow(0 0 40px rgba(200,153,58,.3)); animation: float 3.5s ease-in-out infinite; }
+    .panel-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .panel-stat { border-radius: var(--r); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); padding: 18px; transition: border-color .3s ease; }
+    .panel-stat:hover { border-color: rgba(200,153,58,.2); }
+    .panel-stat .ps-label { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--subtle); }
+    .panel-stat .ps-value { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; letter-spacing: -.04em; color: var(--text); margin: 6px 0 2px; }
+    .panel-stat .ps-value.gold { color: var(--gold-2); }
+    .panel-stat .ps-desc { font-size: .82rem; color: var(--muted); line-height: 1.4; }
+    .panel-bottom-card { border-radius: var(--r); background: linear-gradient(135deg, rgba(107,16,40,.4), rgba(170,36,69,.2)); border: 1px solid rgba(170,36,69,.25); padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .panel-bottom-card .pbc-label { font-size: .82rem; color: var(--text-2); font-weight: 600; }
+    .panel-bottom-card .pbc-sub { font-size: .75rem; color: var(--muted); margin-top: 2px; }
+    .count { display: inline; }
+
+    /* STATS BAND */
+    .stats-band { padding: 60px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: linear-gradient(180deg, rgba(107,16,40,.1), transparent); }
+    .stats-row { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 0; }
+    .stat-item { text-align: center; padding: 24px 20px; border-right: 1px solid var(--line); transition: background .3s ease; }
+    .stat-item:last-child { border-right: none; }
+    .stat-item:hover { background: rgba(200,153,58,.04); }
+    .stat-item .si-num { font-family: var(--font-display); font-size: clamp(2.2rem, 3.5vw, 3.2rem); font-weight: 700; letter-spacing: -.04em; color: var(--gold-2); display: flex; align-items: baseline; justify-content: center; gap: 2px; }
+    .si-suffix { font-size: .55em; }
+    .stat-item .si-label { color: var(--muted); font-size: .85rem; margin-top: 6px; }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-visual { position: relative; min-height: 500px; }
+    .about-main-card { border-radius: var(--r-xl); background: linear-gradient(160deg, rgba(107,16,40,.3), rgba(9,7,10,.8)); border: 1px solid rgba(170,36,69,.2); padding: 40px; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+    .about-quote { font-family: var(--font-display); font-size: 1.8rem; font-weight: 600; font-style: italic; line-height: 1.35; color: var(--text-2); }
+    .about-quote cite { display: block; margin-top: 12px; font-size: .85rem; font-style: normal; color: var(--gold-2); font-family: var(--font-mono); letter-spacing: .08em; }
+    .about-float-badge { position: absolute; bottom: -20px; right: -20px; border-radius: var(--r-lg); background: linear-gradient(135deg, rgba(200,153,58,.2), rgba(9,7,10,.9)); border: 1px solid rgba(200,153,58,.25); padding: 20px 24px; backdrop-filter: blur(20px); }
+    .about-float-badge .afb-num { font-family: var(--font-display); font-size: 2.8rem; font-weight: 700; color: var(--gold-2); }
+    .about-float-badge .afb-label { font-size: .82rem; color: var(--muted); }
+    .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .value-card { border-radius: var(--r); background: rgba(255,255,255,.04); border: 1px solid var(--line); padding: 20px; transition: border-color .3s ease, transform .3s ease; }
+    .value-card:hover { border-color: rgba(200,153,58,.2); transform: translateY(-4px); }
+    .value-card .vc-icon { font-size: 1.5rem; margin-bottom: 10px; }
+    .value-card .vc-title { font-weight: 700; font-size: .95rem; margin-bottom: 6px; }
+    .value-card .vc-desc { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+    /* PRINCIPAL SECTION */
+    .principal-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 60px; align-items: center; }
+    .principal-portrait-wrap { position: relative; }
+    .principal-img {
+      width: 100%; border-radius: var(--r-xl); object-fit: cover; aspect-ratio: 3/4;
+      border: 1px solid rgba(200,153,58,.2);
+      box-shadow: 0 40px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(200,153,58,.1);
+      filter: grayscale(20%) contrast(1.05);
+      transition: filter .4s ease;
+    }
+    .principal-img:hover { filter: grayscale(0%) contrast(1.1); }
+    .principal-portrait-wrap::before {
+      content: ''; position: absolute; inset: -2px; border-radius: calc(var(--r-xl) + 2px);
+      background: linear-gradient(135deg, rgba(200,153,58,.3), transparent 50%, rgba(107,16,40,.3));
+      z-index: -1;
+    }
+    .principal-portrait-fallback { width: 100%; aspect-ratio: 3/4; border-radius: var(--r-xl); background: linear-gradient(160deg, rgba(107,16,40,.5), rgba(200,153,58,.2), rgba(9,7,10,.9)); border: 1px solid rgba(200,153,58,.2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font-family: var(--font-display); }
+    .principal-portrait-fallback .pf-initial { font-size: 6rem; font-weight: 700; color: var(--gold-2); opacity: .6; }
+
+    /* MUSEUM */
+    .museum-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+    .museum-hero-card { grid-column: span 2; border-radius: var(--r-xl); min-height: 260px; background: linear-gradient(135deg, rgba(107,16,40,.5) 0%, rgba(200,153,58,.15) 50%, rgba(9,7,10,.8) 100%); border: 1px solid rgba(170,36,69,.25); padding: 48px; display: flex; align-items: flex-end; position: relative; overflow: hidden; }
+    .museum-hero-card::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0px, rgba(255,255,255,.025) 1px, transparent 1px, transparent 60px); }
+    .museum-hero-card::after { content: '"'; position: absolute; right: 40px; top: 20px; font-family: var(--font-display); font-size: 18rem; line-height: 1; color: rgba(200,153,58,.06); pointer-events: none; }
+    .museum-hero-text { position: relative; z-index: 2; }
+    .museum-hero-text h3 { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 3rem); font-weight: 600; line-height: 1.1; margin-bottom: 10px; }
+    .museum-hero-text p { color: var(--muted); max-width: 55ch; font-style: italic; font-family: var(--font-display); font-size: 1.05rem; }
+    .archive-card { border-radius: var(--r-lg); background: rgba(255,255,255,.04); border: 1px solid var(--line); overflow: hidden; transition: transform .3s ease, border-color .3s ease; }
+    .archive-card:hover { transform: translateY(-4px); border-color: rgba(200,153,58,.2); }
+    .archive-card-thumb { height: 160px; background: linear-gradient(135deg, rgba(107,16,40,.4), rgba(200,153,58,.12)); display: grid; place-items: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+    .archive-card-thumb .ach-icon { font-size: 3rem; opacity: .35; }
+    .archive-card-thumb .ach-year { position: absolute; top: 12px; left: 12px; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .1em; color: var(--gold-2); background: rgba(0,0,0,.5); padding: 4px 8px; border-radius: 6px; }
+    .archive-card-body { padding: 18px; }
+    .archive-card-body .acb-cat { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 6px; }
+    .archive-card-body h4 { font-weight: 700; font-size: .95rem; margin-bottom: 6px; }
+    .archive-card-body p { font-size: .82rem; color: var(--muted); line-height: 1.5; }
+    .timeline-wrap { display: grid; grid-template-columns: .85fr 1.15fr; gap: 60px; align-items: start; }
+    .timeline-list { position: relative; padding-left: 28px; display: flex; flex-direction: column; gap: 0; }
+    .timeline-list::before { content: ''; position: absolute; left: 8px; top: 12px; bottom: 12px; width: 2px; background: linear-gradient(180deg, var(--gold-2), rgba(107,16,40,.8), rgba(255,255,255,.1)); }
+    .tl-item { position: relative; padding: 20px 20px 20px 24px; border-radius: var(--r); margin-bottom: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--line); transition: border-color .3s ease, background .3s ease; cursor: pointer; }
+    .tl-item:hover, .tl-item.active { border-color: rgba(200,153,58,.25); background: rgba(200,153,58,.05); }
+    .tl-item::before { content: ''; position: absolute; left: -21px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid rgba(200,153,58,.4); transition: border-color .3s ease, box-shadow .3s ease; }
+    .tl-item:hover::before, .tl-item.active::before { border-color: var(--gold-2); box-shadow: 0 0 14px rgba(200,153,58,.5); }
+    .tl-year { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .12em; color: var(--gold-2); margin-bottom: 4px; }
+    .tl-title { font-weight: 700; font-size: .95rem; margin-bottom: 4px; }
+    .tl-desc { font-size: .85rem; color: var(--muted); line-height: 1.55; }
+
+    /* ─── GALLERY ─── */
+    #gallery { background: var(--bg-3); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 280px);
+      gap: 12px;
+    }
+    .gallery-item { border-radius: var(--r); overflow: hidden; position: relative; cursor: pointer; }
+    .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-item:nth-child(2) { grid-column: span 1; }
+    .gallery-item:nth-child(4) { grid-column: span 2; }
+    .gallery-img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .6s cubic-bezier(.16,1,.3,1), filter .4s ease;
+      filter: brightness(.9) saturate(1.1);
+      background: linear-gradient(135deg, rgba(107,16,40,.5), rgba(200,153,58,.15));
+    }
+    .gallery-item:hover .gallery-img { transform: scale(1.06); filter: brightness(1) saturate(1.2); }
+    .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.8) 0%, transparent 55%); opacity: 0; transition: opacity .3s ease; display: flex; align-items: flex-end; padding: 20px; }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-caption { font-size: .82rem; color: rgba(255,255,255,.9); font-weight: 600; }
+    .gallery-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, rgba(107,16,40,.4), rgba(200,153,58,.15)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--subtle); font-size: .8rem; }
+    .gallery-placeholder .gp-icon { font-size: 2rem; opacity: .3; }
+
+    /* LIGHTBOX */
+    .lightbox { position: fixed; inset: 0; z-index: 9000; background: rgba(0,0,0,.95); display: none; align-items: center; justify-content: center; backdrop-filter: blur(10px); }
+    .lightbox.open { display: flex; }
+    .lightbox-img { max-width: 90vw; max-height: 85vh; border-radius: var(--r-lg); box-shadow: 0 40px 100px rgba(0,0,0,.8); object-fit: contain; animation: lightboxIn .3s ease; }
+    @keyframes lightboxIn { from{transform:scale(.92);opacity:0} to{transform:scale(1);opacity:1} }
+    .lightbox-close { position: absolute; top: 24px; right: 24px; width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); cursor: pointer; font-size: 1.4rem; display: grid; place-items: center; transition: background .2s ease; color: #fff; }
+    .lightbox-close:hover { background: rgba(255,255,255,.2); }
+
+    /* ACADEMICS */
+    .dept-card { border-radius: var(--r-lg); padding: 28px; background: rgba(255,255,255,.045); border: 1px solid var(--line); transition: transform .3s ease, border-color .3s ease; position: relative; overflow: hidden; }
+    .dept-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--maroon-2), var(--gold)); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+    .dept-card:hover { transform: translateY(-5px); border-color: rgba(170,36,69,.2); }
+    .dept-card:hover::after { transform: scaleX(1); }
+    .dept-icon { font-size: 2.2rem; margin-bottom: 16px; }
+    .dept-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; margin-bottom: 8px; }
+    .dept-subs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .dept-sub { font-family: var(--font-mono); font-size: .7rem; padding: 4px 8px; border-radius: 6px; background: rgba(255,255,255,.06); border: 1px solid var(--line); color: var(--muted); }
+    .perf-card { padding: 32px; }
+    .perf-bar-list { display: grid; gap: 14px; margin-top: 20px; }
+    .perf-bar-row { display: grid; gap: 8px; }
+    .perf-bar-meta { display: flex; justify-content: space-between; font-size: .85rem; }
+    .perf-bar-meta .pbm-subj { color: var(--text-2); font-weight: 600; }
+    .perf-bar-meta .pbm-score { color: var(--gold-2); font-family: var(--font-mono); }
+    .perf-bar-track { height: 8px; background: rgba(255,255,255,.06); border-radius: 999px; overflow: hidden; }
+    .perf-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--maroon-2), var(--gold)); }
+
+    /* HOUSES */
+    #houses { background: var(--bg-2); }
+    .houses-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 16px; margin-top: 50px; }
+    .house-card {
+      border-radius: var(--r-lg); padding: 22px;
+      background: rgba(255,255,255,.04); border: 1px solid var(--line);
+      text-align: center; position: relative; overflow: hidden;
+      transition: transform .35s cubic-bezier(.16,1,.3,1), border-color .3s ease, box-shadow .3s ease;
+    }
+    .house-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, rgba(200,153,58,.08), transparent 60%); opacity: 0; transition: opacity .3s ease; }
+    .house-card:hover { transform: translateY(-8px); border-color: rgba(200,153,58,.25); box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+    .house-card:hover::before { opacity: 1; }
+    .house-number { font-family: var(--font-mono); font-size: .65rem; letter-spacing: .16em; color: var(--gold-2); text-transform: uppercase; margin-bottom: 10px; opacity: .7; }
+    .house-icon { font-size: 2rem; margin-bottom: 12px; }
+    .house-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: var(--text); line-height: 1.2; }
+    .house-bar { width: 32px; height: 2px; background: linear-gradient(90deg, var(--maroon-2), var(--gold)); border-radius: 999px; margin: 10px auto 0; transition: width .3s ease; }
+    .house-card:hover .house-bar { width: 60px; }
+
+    /* SANATORIUM */
+    .sanatorium-card {
+      border-radius: var(--r-xl); padding: 48px;
+      background: linear-gradient(135deg, rgba(0,160,80,.08), rgba(0,120,60,.04), rgba(9,7,10,.9));
+      border: 1px solid rgba(0,180,80,.2);
+      position: relative; overflow: hidden;
+    }
+    .sanatorium-card::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,180,80,.02) 0px, rgba(0,180,80,.02) 1px, transparent 1px, transparent 40px); }
+    .sanatorium-badge { display: inline-flex; align-items: center; gap: 8px; padding: .5rem 1.1rem; border-radius: 999px; background: rgba(0,180,80,.15); border: 1px solid rgba(0,180,80,.3); color: #6ee7a8; font-size: .82rem; font-weight: 600; margin-bottom: 20px; }
+    .san-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+    .san-stat { text-align: center; padding: 20px; border-radius: var(--r); background: rgba(0,180,80,.06); border: 1px solid rgba(0,180,80,.15); }
+    .san-stat .ss-num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; color: #4ade80; }
+    .san-stat .ss-label { font-size: .8rem; color: var(--muted); margin-top: 4px; }
+
+    /* STUDENT LIFE */
+    .life-feature { grid-column: span 2; border-radius: var(--r-xl); min-height: 220px; padding: 40px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
+    .life-feature-bg { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(107,16,40,.7) 0%, rgba(170,36,69,.4) 40%, rgba(200,153,58,.25) 100%); }
+    .life-feature-bg-2 { background: linear-gradient(135deg, rgba(20,50,100,.7) 0%, rgba(40,90,180,.35) 60%, rgba(200,153,58,.2) 100%); }
+    .life-feature-content { position: relative; z-index: 2; }
+    .life-feature h3 { font-family: var(--font-display); font-size: 2rem; font-weight: 600; }
+    .life-card { border-radius: var(--r-lg); padding: 26px; background: rgba(255,255,255,.05); border: 1px solid var(--line); transition: transform .3s ease, border-color .3s ease; }
+    .life-card:hover { transform: translateY(-4px); border-color: rgba(200,153,58,.2); }
+    .life-card-icon { font-size: 2rem; margin-bottom: 14px; }
+    .life-card h4 { font-weight: 700; font-size: 1rem; margin-bottom: 8px; }
+    .life-card p { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+    .club-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .club-tag { font-size: .75rem; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid var(--line); color: var(--muted); }
+
+    /* INNOVATION */
+    #innovation { background: var(--bg); }
+    .innovation-header-area { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-bottom: 70px; }
+    .innov-visual { border-radius: var(--r-xl); min-height: 340px; position: relative; overflow: hidden; background: linear-gradient(135deg, #060c18, #0d1c30); border: 1px solid rgba(60,120,220,.2); display: flex; align-items: center; justify-content: center; }
+    .innov-circuit { position: absolute; inset: 0; opacity: .3; background-image: linear-gradient(rgba(60,120,220,.4) 1px, transparent 1px), linear-gradient(90deg, rgba(60,120,220,.4) 1px, transparent 1px); background-size: 40px 40px; }
+    .innov-glow-center { position: absolute; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(60,120,220,.25), transparent 60%); filter: blur(40px); animation: innovGlow 3s ease-in-out infinite alternate; }
+    @keyframes innovGlow { from{transform:scale(1);opacity:.6} to{transform:scale(1.2);opacity:1} }
+    .innov-hex { position: relative; z-index: 2; font-family: var(--font-mono); font-size: 5rem; opacity: .25; color: #60a0ff; }
+    .innov-project-card { border-radius: var(--r-lg); padding: 26px; background: linear-gradient(160deg, rgba(20,40,90,.5), rgba(9,7,10,.7)); border: 1px solid rgba(60,120,220,.2); transition: transform .3s ease, border-color .3s ease; position: relative; overflow: hidden; }
+    .innov-project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(100,160,255,.6), transparent); }
+    .innov-project-card:hover { transform: translateY(-5px); border-color: rgba(100,160,255,.35); }
+    .ipc-number { font-family: var(--font-mono); font-size: 3rem; font-weight: 300; color: rgba(100,160,255,.25); line-height: 1; margin-bottom: 12px; }
+    .ipc-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; }
+    .ipc-desc { font-size: .88rem; color: var(--muted); line-height: 1.65; }
+    .ipc-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+    .ipc-tag { font-family: var(--font-mono); font-size: .68rem; padding: 3px 8px; border-radius: 6px; background: rgba(60,120,220,.15); border: 1px solid rgba(60,120,220,.25); color: #90b8ff; }
+
+    /* AI SECTION */
+    #ai-section { background: var(--bg-2); }
+    .ai-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 30px; align-items: start; }
+    .ai-info-panel { position: sticky; top: 100px; }
+    .ai-feature-list { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+    .ai-feature-item { display: flex; align-items: flex-start; gap: 14px; padding: 16px 18px; border-radius: var(--r); background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+    .ai-feature-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .af-title { font-weight: 700; font-size: .9rem; margin-bottom: 3px; }
+    .af-desc { font-size: .82rem; color: var(--muted); line-height: 1.5; }
+    .ai-chat-panel { border-radius: var(--r-xl); overflow: hidden; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.025)); border: 1px solid var(--line); box-shadow: var(--shadow-lg); display: flex; flex-direction: column; }
+    .chat-topbar { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.03); }
+    .chat-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--maroon-2), var(--maroon-lt)); display: grid; place-items: center; font-size: 1.1rem; font-weight: 700; box-shadow: 0 0 0 3px rgba(170,36,69,.2); flex-shrink: 0; }
+    .chat-topbar-info .cti-name { font-weight: 700; font-size: .9rem; }
+    .chat-topbar-info .cti-status { font-size: .75rem; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+    .chat-topbar-info .cti-status::before { content: ''; display: block; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px rgba(74,222,128,.6); }
+    .chat-messages { padding: 20px; display: flex; flex-direction: column; gap: 16px; min-height: 360px; max-height: 460px; overflow-y: auto; }
+    .chat-messages::-webkit-scrollbar { width: 4px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 2px; }
+    .msg-group { display: flex; gap: 10px; align-items: flex-end; }
+    .msg-group.user { flex-direction: row-reverse; }
+    .msg-bubble { max-width: 78%; padding: 12px 16px; border-radius: 18px; font-size: .9rem; line-height: 1.65; }
+    .msg-bubble.bot { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); border-bottom-left-radius: 6px; }
+    .msg-bubble.user { background: linear-gradient(135deg, rgba(107,16,40,.85), rgba(170,36,69,.75)); border: 1px solid rgba(255,255,255,.08); border-bottom-right-radius: 6px; }
+    .msg-time { font-size: .7rem; color: var(--subtle); padding: 0 4px; }
+    .chat-avatar-sm { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, var(--maroon-2), var(--maroon-lt)); display: grid; place-items: center; font-size: .7rem; font-weight: 700; flex-shrink: 0; }
+    .typing-indicator { display: flex; align-items: center; gap: 4px; padding: 14px 16px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; border-bottom-left-radius: 6px; max-width: 80px; }
+    .typing-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: typingBounce .9s ease-in-out infinite; }
+    .typing-dot:nth-child(2) { animation-delay: .2s; }
+    .typing-dot:nth-child(3) { animation-delay: .4s; }
+    @keyframes typingBounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+    .chat-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 14px; }
+    .chat-chip { padding: .45rem .85rem; border-radius: 999px; font-size: .8rem; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); color: var(--text-2); cursor: pointer; transition: .2s ease; }
+    .chat-chip:hover { background: rgba(255,255,255,.1); color: var(--text); border-color: rgba(200,153,58,.3); }
+    .chat-input-row { display: flex; gap: 10px; padding: 16px 20px; border-top: 1px solid var(--line); background: rgba(255,255,255,.02); }
+    .chat-input { flex: 1; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 999px; padding: 12px 18px; outline: none; color: var(--text); font-size: .9rem; transition: border-color .2s ease; }
+    .chat-input:focus { border-color: rgba(200,153,58,.4); }
+    .chat-input::placeholder { color: var(--subtle); }
+    .ai-error { color: #f87171; font-size: .82rem; padding: 8px 12px; background: rgba(248,113,113,.08); border-radius: 8px; border: 1px solid rgba(248,113,113,.2); margin-top: 4px; display: none; }
+
+    /* DASHBOARD */
+    .dashboard-layout { display: grid; grid-template-columns: 280px 1fr; gap: 20px; }
+    .dash-sidebar { display: flex; flex-direction: column; gap: 14px; }
+    .dash-profile { border-radius: var(--r-lg); padding: 24px; background: linear-gradient(135deg, rgba(107,16,40,.4), rgba(170,36,69,.2)); border: 1px solid rgba(170,36,69,.25); text-align: center; }
+    .dash-avatar { width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, var(--maroon-2), var(--maroon-lt)); display: grid; place-items: center; margin: 0 auto 12px; font-size: 1.6rem; font-weight: 700; box-shadow: 0 0 0 4px rgba(200,153,58,.15), 0 0 30px rgba(107,16,40,.4); }
+    .dash-name { font-weight: 700; font-size: 1rem; }
+    .dash-meta { font-size: .8rem; color: var(--muted); margin-top: 2px; }
+    .dash-nav { display: flex; flex-direction: column; gap: 4px; }
+    .dash-nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--r); font-size: .88rem; cursor: pointer; color: var(--muted); transition: .2s ease; border: 1px solid transparent; }
+    .dash-nav-item:hover, .dash-nav-item.active { background: rgba(255,255,255,.06); color: var(--text); border-color: var(--line); }
+    .dash-nav-item.active { color: var(--gold-2); border-color: rgba(200,153,58,.2); }
+    .dash-nav-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .dash-nav-badge { margin-left: auto; min-width: 20px; height: 20px; border-radius: 10px; background: var(--maroon-2); color: #fff; font-size: .7rem; font-weight: 700; display: grid; place-items: center; padding: 0 6px; }
+    .zeraki-card { border-radius: var(--r-lg); padding: 20px; background: linear-gradient(135deg, rgba(0,80,160,.5), rgba(0,120,220,.2)); border: 1px solid rgba(0,120,220,.3); text-align: center; }
+    .zeraki-card .zc-logo { font-size: 1.8rem; margin-bottom: 8px; }
+    .zeraki-card .zc-title { font-weight: 700; font-size: .95rem; }
+    .zeraki-card .zc-sub { font-size: .8rem; color: var(--muted); margin: 4px 0 14px; }
+    .dash-main { display: flex; flex-direction: column; gap: 20px; }
+    .dash-metrics { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+    .dash-metric-card { border-radius: var(--r); padding: 20px; background: rgba(255,255,255,.05); border: 1px solid var(--line); transition: border-color .3s ease; }
+    .dash-metric-card:hover { border-color: rgba(200,153,58,.2); }
+    .dmc-label { font-size: .78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+    .dmc-value { font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; color: var(--text); margin: 4px 0 2px; }
+    .dmc-trend { font-size: .78rem; color: #4ade80; font-family: var(--font-mono); }
+    .dash-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+    .dash-table-card { border-radius: var(--r-lg); padding: 22px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+    .dash-table-card h4 { font-weight: 700; font-size: .95rem; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+    .assignment-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line-2); font-size: .875rem; }
+    .assignment-row:last-child { border-bottom: none; }
+    .ar-subject { font-weight: 700; flex: 1; }
+    .ar-due { font-size: .75rem; color: var(--muted); font-family: var(--font-mono); }
+    .ar-status { font-size: .75rem; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+    .ar-status.pending { background: rgba(250,170,0,.15); border: 1px solid rgba(250,170,0,.3); color: #ffcc44; }
+    .ar-status.done    { background: rgba(74,222,128,.12); border: 1px solid rgba(74,222,128,.25); color: #4ade80; }
+
+    /* ALUMNI */
+    #alumni { background: var(--bg-3); }
+    .alumni-banner { border-radius: var(--r-xl); padding: 60px; background: linear-gradient(135deg, rgba(107,16,40,.45) 0%, rgba(200,153,58,.18) 50%, rgba(9,7,10,.9) 100%); border: 1px solid rgba(200,153,58,.15); margin-bottom: 50px; position: relative; overflow: hidden; }
+    .alumni-banner::before { content: 'LEGACY'; position: absolute; right: 40px; top: 50%; transform: translateY(-50%); font-family: var(--font-display); font-size: 10rem; font-weight: 700; color: rgba(200,153,58,.07); pointer-events: none; white-space: nowrap; }
+    .alumni-banner-content { position: relative; z-index: 2; max-width: 600px; }
+    .alumni-banner h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 600; margin-bottom: 14px; }
+    .alumni-banner p { color: var(--muted); line-height: 1.7; font-size: 1rem; margin-bottom: 24px; }
+    .alumni-card { border-radius: var(--r-lg); padding: 26px; background: rgba(255,255,255,.04); border: 1px solid var(--line); transition: transform .3s ease, border-color .3s ease; display: flex; flex-direction: column; gap: 14px; }
+    .alumni-card:hover { transform: translateY(-5px); border-color: rgba(200,153,58,.2); }
+    .alumni-avatar { width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--maroon-2), var(--maroon-lt)); display: grid; place-items: center; font-size: 1.4rem; font-weight: 700; box-shadow: 0 0 0 3px rgba(200,153,58,.15); }
+    .alumni-name { font-weight: 700; font-size: 1.05rem; }
+    .alumni-year { font-family: var(--font-mono); font-size: .72rem; color: var(--gold-2); letter-spacing: .08em; }
+    .alumni-achievement { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+    .alumni-field { display: inline-block; font-size: .75rem; padding: 4px 10px; border-radius: 6px; background: rgba(200,153,58,.12); border: 1px solid rgba(200,153,58,.25); color: var(--gold-2); }
+
+    /* NEWSROOM */
+    .news-featured { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .news-main-card { border-radius: var(--r-xl); min-height: 400px; padding: 40px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; background: linear-gradient(135deg, rgba(107,16,40,.6), rgba(170,36,69,.3), rgba(9,7,10,.8)); border: 1px solid rgba(170,36,69,.2); }
+    .nmcard-img-wrap { position: absolute; inset: 0; overflow: hidden; }
+    .nmcard-img { width: 100%; height: 100%; object-fit: cover; opacity: .55; transition: transform .5s ease, opacity .3s ease; }
+    .news-main-card:hover .nmcard-img { transform: scale(1.04); opacity: .65; }
+    .nmcard-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(9,7,10,.95) 0%, rgba(9,7,10,.4) 60%, transparent 100%); }
+    .nmcard-placeholder { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(107,16,40,.5), rgba(200,153,58,.15)); display: flex; align-items: center; justify-content: center; font-size: 4rem; opacity: .2; }
+    .nmcard-content { position: relative; z-index: 2; }
+    .nmcard-cat { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 10px; }
+    .nmcard-title { font-family: var(--font-display); font-size: clamp(1.5rem, 2.5vw, 2.2rem); font-weight: 600; line-height: 1.15; margin-bottom: 10px; }
+    .nmcard-meta { font-size: .82rem; color: var(--muted); }
+    .news-side-cards { display: flex; flex-direction: column; gap: 14px; }
+    .news-side-card { border-radius: var(--r-lg); padding: 20px; background: rgba(255,255,255,.04); border: 1px solid var(--line); flex: 1; transition: transform .25s ease, border-color .25s ease; }
+    .news-side-card:hover { transform: translateY(-3px); border-color: rgba(200,153,58,.2); }
+    .nsc-cat { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 8px; }
+    .nsc-title { font-weight: 700; font-size: .92rem; line-height: 1.4; margin-bottom: 6px; }
+    .nsc-meta { font-size: .78rem; color: var(--muted); }
+    .news-grid-cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+    .news-card { border-radius: var(--r-lg); overflow: hidden; background: rgba(255,255,255,.04); border: 1px solid var(--line); transition: transform .3s ease, border-color .3s ease; }
+    .news-card:hover { transform: translateY(-4px); border-color: rgba(200,153,58,.2); }
+    .news-card-thumb { height: 150px; background: linear-gradient(135deg, rgba(107,16,40,.35), rgba(200,153,58,.12)); border-bottom: 1px solid var(--line); display: grid; place-items: center; font-size: 2rem; opacity: .4; }
+    .news-card-body { padding: 18px; }
+    .ncb-cat { font-family: var(--font-mono); font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-2); margin-bottom: 6px; }
+    .ncb-title { font-weight: 700; font-size: .9rem; line-height: 1.4; margin-bottom: 8px; }
+    .ncb-meta { font-size: .75rem; color: var(--muted); }
+
+    /* CONTACT */
+    #contact { background: var(--bg-2); }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; }
+    .contact-info { display: flex; flex-direction: column; gap: 24px; }
+    .contact-info h2 { font-family: var(--font-display); font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 600; margin-bottom: 12px; }
+    .contact-info p { color: var(--muted); line-height: 1.8; max-width: 44ch; }
+    .contact-detail { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: var(--r); background: rgba(255,255,255,.04); border: 1px solid var(--line); transition: border-color .3s ease; }
+    .contact-detail:hover { border-color: rgba(200,153,58,.2); }
+    .cd-icon { font-size: 1.3rem; flex-shrink: 0; }
+    .cd-label { font-size: .78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+    .cd-value { font-size: .9rem; color: var(--text-2); }
+    .contact-form { border-radius: var(--r-xl); padding: 36px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+    .contact-form h3 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; margin-bottom: 24px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+    .form-label { font-size: .82rem; color: var(--text-2); font-weight: 600; }
+    .form-input { padding: 14px 16px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); color: var(--text); outline: none; font-size: .9rem; transition: border-color .2s ease, background .2s ease; }
+    .form-input:focus { border-color: rgba(200,153,58,.4); background: rgba(255,255,255,.09); }
+    .form-input::placeholder { color: var(--subtle); }
+    textarea.form-input { resize: vertical; min-height: 120px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--line); background: var(--bg); padding: 60px 0 30px; }
+    .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 50px; margin-bottom: 50px; }
+    .footer-brand { max-width: 320px; }
+    .footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .footer-logo img { width: 42px; height: 42px; object-fit: contain; border-radius: 10px; }
+    .footer-logo strong { font-size: 1.05rem; font-weight: 700; }
+    .footer-brand-desc { font-size: .88rem; color: var(--muted); line-height: 1.7; margin-bottom: 20px; }
+    .footer-socials { display: flex; gap: 10px; }
+    .footer-social-btn { width: 38px; height: 38px; border-radius: 10px; background: rgba(255,255,255,.06); border: 1px solid var(--line); display: grid; place-items: center; font-size: .9rem; cursor: pointer; transition: .2s ease; text-decoration: none; color: var(--text-2); }
+    .footer-social-btn:hover { background: rgba(255,255,255,.1); border-color: rgba(200,153,58,.3); color: var(--gold-2); }
+    .footer-col-title { font-weight: 700; font-size: .88rem; letter-spacing: .05em; text-transform: uppercase; color: var(--text-2); margin-bottom: 16px; }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: .88rem; color: var(--muted); transition: color .2s ease; }
+    .footer-links a:hover { color: var(--gold-2); }
+    .footer-bottom { padding-top: 28px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .footer-bottom p { font-size: .82rem; color: var(--subtle); }
+    .footer-motto { font-family: var(--font-display); font-size: .95rem; color: var(--gold-2); font-style: italic; }
+
+    /* FLOATING AI BUTTON */
+    .float-ai-btn { position: fixed; right: 24px; bottom: 24px; z-index: 800; width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--maroon-2), var(--maroon-lt)); border: none; cursor: pointer; display: grid; place-items: center; box-shadow: 0 10px 40px rgba(107,16,40,.5); transition: transform .25s ease, box-shadow .25s ease; }
+    .float-ai-btn:hover { transform: scale(1.1) translateY(-3px); box-shadow: 0 16px 50px rgba(107,16,40,.65); }
+    .float-ai-btn::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgba(200,153,58,.4); animation: pulse-ring 2s ease-out infinite; }
+    .float-ai-btn svg { width: 26px; height: 26px; fill: white; }
+
+    /* ORNAMENT */
+    .ornament { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 0 auto; width: fit-content; }
+    .ornament-line { width: 60px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); }
+    .ornament-line.rev { background: linear-gradient(90deg, var(--gold), transparent); }
+    .ornament-diamond { width: 8px; height: 8px; background: var(--gold-2); transform: rotate(45deg); }
+
+    /* SCROLL PROGRESS */
+    .scroll-progress { position: fixed; top: 0; left: 0; height: 2px; z-index: 9998; background: linear-gradient(90deg, var(--maroon-3), var(--gold-2)); width: 0%; transition: width .1s linear; box-shadow: 0 0 10px rgba(200,153,58,.5); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1100px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-layout, .about-grid, .innovation-header-area, .ai-layout, .contact-layout, .principal-grid { grid-template-columns: 1fr; }
+      .dashboard-layout { grid-template-columns: 1fr; }
+      .dash-sidebar { display: grid; grid-template-columns: repeat(2, 1fr); }
+      .dash-metrics { grid-template-columns: repeat(2, 1fr); }
+      .dash-row { grid-template-columns: 1fr; }
+      .timeline-wrap { grid-template-columns: 1fr; }
+      .museum-intro { grid-template-columns: 1fr; }
+      .museum-hero-card { grid-column: span 1; }
+      .news-featured { grid-template-columns: 1fr; }
+      .houses-grid { grid-template-columns: repeat(3, 1fr); }
+      .gallery-grid { grid-template-columns: repeat(2,1fr); grid-template-rows: repeat(4,220px); }
+      .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+      .gallery-item:nth-child(4) { grid-column: span 2; }
+    }
+    @media (max-width: 760px) {
+      .section { padding: 80px 0; }
+      .g-2, .g-3, .g-4 { grid-template-columns: 1fr; }
+      .hero-panel { display: none; }
+      .stats-row { grid-template-columns: repeat(3, 1fr); }
+      .stat-item:nth-child(4), .stat-item:nth-child(5) { border-right: 0; }
+      .values-grid { grid-template-columns: 1fr; }
+      .alumni-banner { padding: 30px; }
+      .alumni-banner::before { display: none; }
+      .news-grid-cards { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+      .dash-sidebar { grid-template-columns: 1fr; }
+      .life-feature { grid-column: span 1; }
+      .nav-actions { display: none; }
+      .houses-grid { grid-template-columns: repeat(2,1fr); }
+      .san-stats { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; grid-template-rows: none; }
+      .gallery-item { height: 200px; }
+      .gallery-item:nth-child(1) { grid-column: span 1; grid-row: span 1; }
+      .gallery-item:nth-child(4) { grid-column: span 1; }
+    }
+    @media (max-width: 520px) {
+      .news-grid-cards { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      .panel-stats { grid-template-columns: 1fr 1fr; }
+      .houses-grid { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- INTRO -->
+  <div id="intro" role="status" aria-label="Loading Lenana School experience">
+    <div class="intro-bg"></div>
+    <div class="intro-orb o1"></div>
+    <div class="intro-orb o2"></div>
+    <div class="intro-orb o3"></div>
+    <canvas id="intro-canvas"></canvas>
+    <div class="intro-card">
+      <div class="intro-school-name">Lenana School · Nairobi, Kenya</div>
+      <div class="logo-orbit-wrap">
+        <div class="orbit-ring r3"></div>
+        <div class="orbit-ring r2"></div>
+        <div class="orbit-ring r1"><div class="orbit-dot d1"></div></div>
+        <img class="intro-logo-img" src="assets/sch.logo/lenanalogo.png" alt="Lenana School Crest" onerror="this.style.display='none'; this.parentElement.innerHTML += '<div style=\'width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#6b1028,#c44060);display:grid;place-items:center;font-size:1.8rem;font-weight:900;color:#fff\'>L</div>'" />
+      </div>
+      <div class="intro-motto">Nihil<br /><span>Praeter</span><br />Optimum</div>
+      <div class="intro-subtitle">Formerly the Duke of York School · Est. 1949</div>
+      <div class="intro-progress-wrap">
+        <div class="intro-progress-label"><span>Initialising</span><span id="intro-pct">0%</span></div>
+        <div class="intro-progress-track"><div class="intro-progress-fill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE NAV DRAWER -->
+  <div class="nav-drawer" id="navDrawer">
+    <a href="#home" onclick="closeDrawer()">Home</a>
+    <a href="#about" onclick="closeDrawer()">About</a>
+    <a href="#museum" onclick="closeDrawer()">Museum</a>
+    <a href="#academics" onclick="closeDrawer()">Academics</a>
+    <a href="#houses" onclick="closeDrawer()">Houses</a>
+    <a href="#student-life" onclick="closeDrawer()">Student Life</a>
+    <a href="#gallery" onclick="closeDrawer()">Gallery</a>
+    <a href="#innovation" onclick="closeDrawer()">Innovation</a>
+    <a href="#alumni" onclick="closeDrawer()">Alumni</a>
+    <a href="#newsroom" onclick="closeDrawer()">Newsroom</a>
+    <a href="#dashboard" onclick="closeDrawer()">Dashboard</a>
+    <a href="#contact" onclick="closeDrawer()">Contact</a>
+    <div style="height:16px"></div>
+    <a href="https://analytics.zeraki.app/" target="_blank" rel="noopener" onclick="closeDrawer()" style="font-size:1rem;padding:.7rem 1.6rem;border-radius:999px;background:rgba(0,120,220,.2);border:1px solid rgba(0,120,220,.3);color:#9ab8f8">Zeraki Portal</a>
+  </div>
+
+  <!-- NAVIGATION -->
+  <header id="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a class="brand" href="#home">
+          <img class="brand-img" src="assets/sch.logo/lenanalogo.png" alt="Lenana School" onerror="this.style.display='none'" />
+          <div class="brand-text"><strong>Lenana School</strong><span>Nihil Praeter Optimum</span></div>
+        </a>
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#museum">Museum</a></li>
+            <li><a href="#academics">Academics</a></li>
+            <li><a href="#houses">Houses</a></li>
+            <li><a href="#student-life">Student Life</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#innovation">Innovation</a></li>
+            <li><a href="#alumni">Alumni</a></li>
+            <li><a href="#newsroom">Newsroom</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <a class="btn btn-ghost btn-sm" href="https://analytics.zeraki.app/" target="_blank" rel="noopener">Zeraki</a>
+          <a class="btn btn-primary btn-sm" href="#ai-section">Ask Lenana AI</a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home">
+    <div class="hero-bg">
+      <div class="hero-grid-lines"></div>
+      <div class="hero-orb-1"></div>
+      <div class="hero-orb-2"></div>
+      <div class="hero-orb-3"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="hero-layout">
+        <div data-reveal>
+          <div class="hero-eyebrow"><div class="hero-eyebrow-line"></div>Est. 1949 · Duke of York School Legacy</div>
+          <h1 class="hero-title">
+            Built for<br /><em>heritage.</em><br />Designed for<br />the future.
+          </h1>
+          <p class="hero-sub">Lenana School stands as Kenya's premier national school — 77 years of academic excellence, championship athletics, and world-class leadership. This is more than a website. It is a digital monument to <strong>Nihil Praeter Optimum</strong>.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#museum">Explore the Museum</a>
+            <a class="btn btn-ghost" href="#about">Our Story</a>
+          </div>
+          <div class="hero-badges">
+            <span class="pill gold"><span class="dot"></span> National School</span>
+            <span class="pill"><span class="dot live"></span> Since 1949</span>
+            <span class="pill">Nairobi, Kenya</span>
+            <span class="pill">Nihil Praeter Optimum</span>
+          </div>
+        </div>
+        <div class="hero-panel" data-reveal data-delay="3">
+          <div class="panel-logo-area">
+            <img class="panel-logo" src="assets/sch.logo/lenanalogo.png" alt="Lenana Crest" onerror="this.outerHTML='<div style=\'width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#6b1028,#c44060);display:grid;place-items:center;font-size:2.5rem;font-weight:900;color:#fff\'>L</div>'" />
+          </div>
+          <div class="panel-stats">
+            <div class="panel-stat">
+              <div class="ps-label">Legacy</div>
+              <div class="ps-value gold"><span class="count" data-target="77">0</span>+</div>
+              <div class="ps-desc">Years of excellence since 1949</div>
+            </div>
+            <div class="panel-stat">
+              <div class="ps-label">Clubs & Societies</div>
+              <div class="ps-value"><span class="count" data-target="80">0</span>+</div>
+              <div class="ps-desc">Student activities & organisations</div>
+            </div>
+            <div class="panel-stat">
+              <div class="ps-label">Alumni Network</div>
+              <div class="ps-value gold"><span class="count" data-target="35">0</span>K+</div>
+              <div class="ps-desc">Global community of leaders</div>
+            </div>
+            <div class="panel-stat">
+              <div class="ps-label">National Titles</div>
+              <div class="ps-value"><span class="count" data-target="120">0</span>+</div>
+              <div class="ps-desc">Sports & academic championships</div>
+            </div>
+          </div>
+          <div class="panel-bottom-card">
+            <div>
+              <div class="pbc-label">Lenana School Digital Hub</div>
+              <div class="pbc-sub">AI-powered · Heritage-first · Future-ready</div>
+            </div>
+            <span class="badge gold">Live</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAND -->
+  <div class="stats-band">
+    <div class="container">
+      <div class="stats-row">
+        <div class="stat-item" data-reveal>
+          <div class="si-num"><span class="count" data-target="77">0</span><span class="si-suffix">+</span></div>
+          <div class="si-label">Years of Excellence</div>
+        </div>
+        <div class="stat-item" data-reveal data-delay="1">
+          <div class="si-num"><span class="count" data-target="35">0</span><span class="si-suffix">K+</span></div>
+          <div class="si-label">Alumni Worldwide</div>
+        </div>
+        <div class="stat-item" data-reveal data-delay="2">
+          <div class="si-num"><span class="count" data-target="80">0</span><span class="si-suffix">+</span></div>
+          <div class="si-label">Clubs & Societies</div>
+        </div>
+        <div class="stat-item" data-reveal data-delay="3">
+          <div class="si-num"><span class="count" data-target="26">0</span></div>
+          <div class="si-label">KCSE Nat. Position</div>
+        </div>
+        <div class="stat-item" data-reveal data-delay="4">
+          <div class="si-num"><span class="count" data-target="11">0</span></div>
+          <div class="si-label">School Houses</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual" data-reveal>
+          <div class="about-main-card">
+            <div>
+              <div style="display:flex;gap:10px;margin-bottom:20px">
+                <span class="badge gold">Est. 1949</span>
+                <span class="badge maroon">National School</span>
+              </div>
+              <blockquote class="about-quote">"Nothing but the best has ever been — or ever will be — enough for Lenana."<cite>— School Ethos, Nihil Praeter Optimum</cite></blockquote>
+            </div>
+            <div>
+              <div class="placeholder" style="min-height:180px">
+                <div><div class="ph-icon">🏛️</div><strong>Historic Campus View</strong><span>Photograph of Lenana School grounds</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="about-float-badge">
+            <div class="afb-num">1949</div>
+            <div class="afb-label">Year of Founding</div>
+          </div>
+        </div>
+        <div data-reveal data-delay="2">
+          <div class="sec-head">
+            <div class="eyebrow">Our story</div>
+            <h2>77 years of excellence and leadership</h2>
+            <p>Founded in 1949 as the Duke of York School by <strong>Sir Prince Philip from the House of York</strong>, Lenana has grown from a colonial institution into one of Kenya's most celebrated national schools — producing presidents, professors, generals, athletes, and innovators. Consistently ranked among the top 30 schools out of over 5,000 secondary schools nationwide, currently holding position <strong>No. 26</strong> nationally in KCSE.</p>
+          </div>
+          <div class="values-grid">
+            <div class="value-card" data-reveal data-delay="2">
+              <div class="vc-icon">🎓</div>
+              <div class="vc-title">Academic Excellence</div>
+              <div class="vc-desc">Consistently among Kenya's top 30 national schools in KCSE, with distinction in sciences and humanities.</div>
+            </div>
+            <div class="value-card" data-reveal data-delay="3">
+              <div class="vc-icon">🏅</div>
+              <div class="vc-title">Championship Sports</div>
+              <div class="vc-desc">National and East Africa titles in rugby, athletics, football, basketball, and beyond.</div>
+            </div>
+            <div class="value-card" data-reveal data-delay="4">
+              <div class="vc-icon">🌍</div>
+              <div class="vc-title">Global Alumni Network</div>
+              <div class="vc-desc">Lenana men and women lead governments, companies, and institutions across the world.</div>
+            </div>
+            <div class="value-card" data-reveal data-delay="5">
+              <div class="vc-icon">🔬</div>
+              <div class="vc-title">Innovation & Technology</div>
+              <div class="vc-desc">Pioneering STEM, robotics, coding, and entrepreneurship for the next generation of African innovators.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPAL -->
+  <section class="section" style="background:var(--bg-2); padding-top:80px; padding-bottom:80px;">
+    <div class="container">
+      <div class="principal-grid">
+        <div class="principal-portrait-wrap" data-reveal>
+          <img
+            class="principal-img"
+            src="assets/principal.webp"
+            alt="Lenana School Principal"
+            onerror="this.style.display='none'; this.parentNode.innerHTML += '<div class=\'principal-portrait-fallback\'><div class=\'pf-initial\'>P</div><div style=\'font-family:var(--font-display);font-size:1.2rem;color:var(--muted)\'>Principal Portrait</div></div>'"
+          />
+        </div>
+        <div data-reveal data-delay="2">
+          <div class="sec-head" style="margin-bottom:30px">
+            <div class="eyebrow">School Leadership</div>
+            <h2>The Principal's Office</h2>
+            <p>Leading with vision, discipline, and an unwavering commitment to the school motto — Nihil Praeter Optimum. The principal steers Lenana's academic, co-curricular, and institutional excellence, ensuring every student receives a world-class education and character formation.</p>
+          </div>
+          <div class="g g-2" style="gap:14px">
+            <div class="value-card">
+              <div class="vc-icon">📜</div>
+              <div class="vc-title">Academic Leadership</div>
+              <div class="vc-desc">Overseeing one of Kenya's most rigorous academic programmes, consistently delivering top KCSE results.</div>
+            </div>
+            <div class="value-card">
+              <div class="vc-icon">🏛️</div>
+              <div class="vc-title">Institutional Heritage</div>
+              <div class="vc-desc">Honouring 77 years of tradition while building a future-ready Lenana for generations to come.</div>
+            </div>
+          </div>
+          <div style="margin-top:24px;padding:22px 24px;border-radius:var(--r-lg);background:linear-gradient(135deg,rgba(107,16,40,.25),rgba(200,153,58,.08));border:1px solid rgba(200,153,58,.18)">
+            <div style="font-family:var(--font-display);font-size:1.2rem;font-style:italic;color:var(--text-2);line-height:1.5">"Lenana School does not simply produce graduates — it produces leaders who will shape Kenya and the world."</div>
+            <div style="margin-top:10px;font-family:var(--font-mono);font-size:.75rem;color:var(--gold-2);letter-spacing:.1em">— PRINCIPAL, LENANA SCHOOL</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MUSEUM -->
+  <section id="museum" class="section" style="background:var(--bg-2)">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <div class="eyebrow">Digital Heritage</div>
+        <h2>The Lenana Museum</h2>
+        <p>A living archive. Historical documents, photographs, letters, trophies, and records of a school that helped shape a nation. Founded in 1949 by Sir Prince Philip, Duke of Edinburgh, from the House of York.</p>
+      </div>
+      <div class="museum-intro" data-reveal>
+        <div class="museum-hero-card">
+          <div class="museum-hero-text">
+            <div class="badge gold" style="margin-bottom:12px">Featured Archive</div>
+            <h3>From Duke of York<br />to Lenana School</h3>
+            <p>The story of a colonial institution founded in 1949, transformed into independent Kenya's crown jewel of secondary education.</p>
+            <div style="margin-top:20px"><a class="btn btn-gold" href="#timeline-section">Explore the Timeline</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="g g-3" style="margin-bottom:50px">
+        <div class="archive-card" data-reveal>
+          <div class="archive-card-thumb"><div class="ach-icon">📜</div><div class="ach-year">1949</div></div>
+          <div class="archive-card-body"><div class="acb-cat">Founding Documents</div><h4>Royal Charter & Original Founding Papers</h4><p>The official documents establishing the Duke of York School in Nairobi, 1949, under Sir Prince Philip.</p></div>
+        </div>
+        <div class="archive-card" data-reveal data-delay="1">
+          <div class="archive-card-thumb"><div class="ach-icon">🏆</div><div class="ach-year">1960s</div></div>
+          <div class="archive-card-body"><div class="acb-cat">Sports Archive</div><h4>National Championship Records</h4><p>Documented history of championship victories across athletics, rugby, and cricket.</p></div>
+        </div>
+        <div class="archive-card" data-reveal data-delay="2">
+          <div class="archive-card-thumb"><div class="ach-icon">📸</div><div class="ach-year">1970–80s</div></div>
+          <div class="archive-card-body"><div class="acb-cat">Photography</div><h4>Historic Campus Photographs</h4><p>A rare visual record of student life, building development, and cultural milestones.</p></div>
+        </div>
+        <div class="archive-card" data-reveal data-delay="3">
+          <div class="archive-card-thumb"><div class="ach-icon">✉️</div><div class="ach-year">1963</div></div>
+          <div class="archive-card-body"><div class="acb-cat">Correspondence</div><h4>Post-Independence Letters</h4><p>Correspondence from notable alumni following Kenyan independence in 1963.</p></div>
+        </div>
+        <div class="archive-card" data-reveal data-delay="4">
+          <div class="archive-card-thumb"><div class="ach-icon">🎖️</div><div class="ach-year">Various</div></div>
+          <div class="archive-card-body"><div class="acb-cat">Awards & Certificates</div><h4>Academic & Civic Recognitions</h4><p>Certificates, honours, and awards spanning over seven decades of achievement.</p></div>
+        </div>
+        <div class="archive-card" data-reveal data-delay="5">
+          <div class="archive-card-thumb"><div class="ach-icon">📚</div><div class="ach-year">Ongoing</div></div>
+          <div class="archive-card-body"><div class="acb-cat">Publications</div><h4>School Magazines & Yearbooks</h4><p>Decades of The Lenanan and annual publications recording student life across generations.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline -->
+    <div id="timeline-section" class="container" style="margin-top:60px">
+      <div class="sec-head" data-reveal><div class="eyebrow">The Journey</div><h2>A timeline of greatness</h2></div>
+      <div class="timeline-wrap">
+        <div class="timeline-list" data-reveal>
+          <div class="tl-item active">
+            <div class="tl-year">1949</div>
+            <div class="tl-title">Duke of York School Founded</div>
+            <div class="tl-desc">Established in Nairobi by Sir Prince Philip from the House of York as an elite institution, with a royal charter from the British crown.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">1950s</div>
+            <div class="tl-title">Building a Legacy</div>
+            <div class="tl-desc">The school develops its academic traditions, house system, and sporting culture that would define generations of Lenana men.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">1963</div>
+            <div class="tl-title">Kenyan Independence</div>
+            <div class="tl-desc">With Uhuru, the school opened its doors to all Kenyan boys, beginning a new multicultural chapter in its history.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">1967</div>
+            <div class="tl-title">Renamed Lenana School</div>
+            <div class="tl-desc">Renamed in honour of Chief Lenana, the great Maasai Laibon, marking a definitive break from its colonial identity.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">1985</div>
+            <div class="tl-title">National School Status</div>
+            <div class="tl-desc">Officially designated a national school, drawing students from all 47 counties of Kenya.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">2000s</div>
+            <div class="tl-title">Academic Golden Era</div>
+            <div class="tl-desc">Multiple consecutive years among the top national schools in KCSE performance, establishing a reputation of excellence.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-year">Today</div>
+            <div class="tl-title">Innovation & Digital Future</div>
+            <div class="tl-desc">National position No.26 out of 5,000+ schools. Embracing AI, STEM, and digital tools while honouring heritage.</div>
+          </div>
+        </div>
+        <div data-reveal data-delay="2">
+          <div class="card" style="margin-bottom:20px">
+            <h3 style="font-family:var(--font-display);font-size:1.8rem;margin-bottom:14px">Chief Lenana</h3>
+            <p>The school bears the name of Olonana (Chief Lenana), the influential Maasai Laibon whose diplomacy shaped early 20th-century Kenya. His name is a reminder that Lenana School belongs to all of Kenya.</p>
+            <div style="margin-top:18px"><div class="placeholder" style="min-height:180px"><div><div class="ph-icon">🖼️</div><strong>Portrait — Chief Lenana</strong><span>Historical image placeholder</span></div></div></div>
+          </div>
+          <div class="card">
+            <div class="badge gold" style="margin-bottom:12px">Archive Status</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px">
+              <div style="text-align:center;padding:16px;border-radius:var(--r);background:rgba(255,255,255,.04);border:1px solid var(--line)"><div style="font-family:var(--font-display);font-size:2rem;color:var(--gold-2);font-weight:700">500+</div><div style="font-size:.8rem;color:var(--muted)">Documents catalogued</div></div>
+              <div style="text-align:center;padding:16px;border-radius:var(--r);background:rgba(255,255,255,.04);border:1px solid var(--line)"><div style="font-family:var(--font-display);font-size:2rem;color:var(--gold-2);font-weight:700">77</div><div style="font-size:.8rem;color:var(--muted)">Years documented</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACADEMICS -->
+  <section id="academics" class="section">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <div class="eyebrow">Knowledge & Mastery</div>
+        <h2>Academic departments</h2>
+        <p>Eight world-class departments. Hundreds of students who consistently redefine what is possible in Kenyan secondary education. KCSE National Position <strong>No. 26</strong> out of over 5,000 secondary schools.</p>
+      </div>
+      <div class="g g-3" style="margin-bottom:40px">
+        <div class="dept-card" data-reveal>
+          <div class="dept-icon">⚗️</div>
+          <div class="dept-title">Sciences</div>
+          <p style="color:var(--muted);font-size:.88rem;line-height:1.65">World-class laboratories in chemistry, biology, and physics. Consistently producing top national exam scorers and STEM career entrants.</p>
+          <div class="dept-subs"><span class="dept-sub">Chemistry</span><span class="dept-sub">Biology</span><span class="dept-sub">Physics</span></div>
+        </div>
+        <div class="dept-card" data-reveal data-delay="1">
+          <div class="dept-icon">📐</div>
+          <div class="dept-title">Mathematics</div>
+          <p style="color:var(--muted);font-size:.88rem;line-height:1.65">A culture of mathematical rigour — producing national Olympiad competitors and the engineers of tomorrow.</p>
+          <div class="dept-subs"><span class="dept-sub">Pure Math</span><span class="dept-sub">Applied Math</span><span class="dept-sub">Statistics</span></div>
+        </div>
+        <div class="dept-card" data-reveal data-delay="2">
+          <div class="dept-icon">🌍</div>
+          <div class="dept-title">Humanities</div>
+          <p style="color:var(--muted);font-size:.88rem;line-height:1.65">History, geography, CRE, and government — nurturing the policy-makers, diplomats, and public intellectuals of Kenya.</p>
+          <div class="dept-subs"><span class="dept-sub">History</span><span class="dept-sub">Geography</span><span class="dept-sub">CRE</span><span class="dept-sub">Government</span></div>
+        </div>
+        <div class="dept-card" data-reveal data-delay="3">
+          <div class="dept-icon">📖</div>
+          <div class="dept-title">Languages & Literature</div>
+          <p style="color:var(--muted);font-size:.88rem;line-height:1.65">English and Kiswahili to the highest literary standard, producing celebrated writers, journalists, and communicators.</p>
+          <div class="dept-subs"><span class="dept-sub">English</span><span class="dept-sub">Kiswahili</span><span class="dept-sub">Literature</span></div>
+        </div>
+        <div class="dept-card" data-reveal data-delay="4">
+          <div class="dept-icon">💻</div>
+          <div class="dept-title">Technology & Computing</div>
+          <p style="color:var(--muted);font-size:.88rem;line-height:1.65">Computer science, coding, and digital literacy for the 21st century — preparing tomorrow's African tech founders.</p>
+          <div class="dept-subs"><span class="dept-sub">Computer Studies</span><span class="dept-sub">Coding</span><span class="dept-sub">Digital Skills</span></div>
+        </div>
+        <div class="dept-card" data-reveal data-delay="5">
+          <div class="dept-icon">🎨</div>
+          <div class="dept-title">Creative & Performing Arts</div>
+          <p style="color:var(--muted);font-size:.88rem;line-height:1.65">Art, drama, music, and cultural expression — because excellence encompasses the full human spirit.</p>
+          <div class="dept-subs"><span class="dept-sub">Fine Art</span><span class="dept-sub">Drama</span><span class="dept-sub">Music</span></div>
+        </div>
+        <div class="dept-card" data-reveal data-delay="5">
+          <div class="dept-icon">🏃</div>
+          <div class="dept-title">Physical Education & Sports</div>
+          <p style="color:var(--muted);font-size:.88rem;line-height:1.65">A dedicated PE department fostering athletes, teamwork, and the discipline that makes Lenana's sporting culture legendary.</p>
+          <div class="dept-subs"><span class="dept-sub">Rugby</span><span class="dept-sub">Athletics</span><span class="dept-sub">Football</span><span class="dept-sub">Games</span></div>
+        </div>
+        <div class="dept-card" data-reveal data-delay="6">
+          <div class="dept-icon">🏥</div>
+          <div class="dept-title">Health & Wellness</div>
+          <p style="color:var(--muted);font-size:.88rem;line-height:1.65">Student health, wellness education, and pastoral care — anchored by Lenana's Level 3 Sanatorium serving the entire school community.</p>
+          <div class="dept-subs"><span class="dept-sub">Sanatorium</span><span class="dept-sub">Counselling</span><span class="dept-sub">Wellness</span></div>
+        </div>
+      </div>
+      <!-- Exam Performance -->
+      <div class="g g-2" style="align-items:start">
+        <div class="card perf-card" data-reveal>
+          <span class="badge gold" style="margin-bottom:12px">Academic Performance</span>
+          <h3>KCSE Excellence — Recent Record</h3>
+          <div style="margin:10px 0 18px;padding:14px 16px;border-radius:12px;background:rgba(200,153,58,.08);border:1px solid rgba(200,153,58,.2)">
+            <div style="font-family:var(--font-mono);font-size:.7rem;color:var(--gold-2);letter-spacing:.1em;margin-bottom:4px">NATIONAL RANKING</div>
+            <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:700">Position <span class="shimmer-text">No. 26</span> nationally</div>
+            <div style="font-size:.82rem;color:var(--muted);margin-top:2px">Out of over 5,000 secondary schools in Kenya</div>
+          </div>
+          <div class="perf-bar-list">
+            <div class="perf-bar-row"><div class="perf-bar-meta"><span class="pbm-subj">Mathematics</span><span class="pbm-score">A — 94%</span></div><div class="perf-bar-track"><div class="perf-bar-fill" style="width:94%"></div></div></div>
+            <div class="perf-bar-row"><div class="perf-bar-meta"><span class="pbm-subj">Biology</span><span class="pbm-score">A — 91%</span></div><div class="perf-bar-track"><div class="perf-bar-fill" style="width:91%"></div></div></div>
+            <div class="perf-bar-row"><div class="perf-bar-meta"><span class="pbm-subj">Chemistry</span><span class="pbm-score">A — 89%</span></div><div class="perf-bar-track"><div class="perf-bar-fill" style="width:89%"></div></div></div>
+            <div class="perf-bar-row"><div class="perf-bar-meta"><span class="pbm-subj">English</span><span class="pbm-score">A − 87%</span></div><div class="perf-bar-track"><div class="perf-bar-fill" style="width:87%"></div></div></div>
+            <div class="perf-bar-row"><div class="perf-bar-meta"><span class="pbm-subj">Physics</span><span class="pbm-score">A − 86%</span></div><div class="perf-bar-track"><div class="perf-bar-fill" style="width:86%"></div></div></div>
+            <div class="perf-bar-row"><div class="perf-bar-meta"><span class="pbm-subj">Kiswahili</span><span class="pbm-score">A − 85%</span></div><div class="perf-bar-track"><div class="perf-bar-fill" style="width:85%"></div></div></div>
+          </div>
+        </div>
+        <div data-reveal data-delay="2">
+          <div class="card" style="margin-bottom:20px">
+            <span class="badge maroon" style="margin-bottom:12px">Library & Research</span>
+            <h3>Lenana Library</h3>
+            <p>Over 35,000 volumes, digital resources, and dedicated reading spaces for serious academic pursuit.</p>
+            <div style="margin-top:18px"><div class="placeholder" style="min-height:160px"><div><div class="ph-icon">📚</div><strong>Library Interior Photo</strong><span>Future campus imagery placeholder</span></div></div></div>
+          </div>
+          <div class="card">
+            <span class="badge blue" style="margin-bottom:12px">Laboratories</span>
+            <h3>State-of-the-Art Labs</h3>
+            <p>Five modern laboratories serving chemistry, biology, physics, computing, and language learning — equipped for 21st century excellence.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SANATORIUM -->
+      <div style="margin-top:40px" data-reveal>
+        <div class="sanatorium-card">
+          <div class="sanatorium-badge">🏥 Level 3 Accredited Sanatorium</div>
+          <div style="position:relative;z-index:2">
+            <h3 style="font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:600;margin-bottom:14px">Lenana School Sanatorium</h3>
+            <p style="color:var(--muted);max-width:60ch;line-height:1.8">Lenana's fully-equipped <strong style="color:var(--text)">Level 3 Sanatorium</strong> stands as one of the finest medical facilities in Kenya's secondary school system. Staffed by qualified healthcare professionals, the sanatorium provides comprehensive medical care — from routine health checks and illness management to emergency response — for all students residing on campus.</p>
+            <div class="san-stats">
+              <div class="san-stat"><div class="ss-num">24/7</div><div class="ss-label">Round-the-clock medical care</div></div>
+              <div class="san-stat"><div class="ss-num">Lv.3</div><div class="ss-label">Ministry of Health accreditation</div></div>
+              <div class="san-stat"><div class="ss-num">100%</div><div class="ss-label">Student health coverage</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOUSES -->
+  <section id="houses" class="section" style="background:var(--bg-2)">
+    <div class="container">
+      <div class="sec-head centered" data-reveal>
+        <div class="eyebrow">School Houses</div>
+        <h2>Eleven Houses of Greatness</h2>
+        <p>Each house a brotherhood. Each name a legacy. Lenana's house system cultivates leadership, discipline, loyalty, and the competitive spirit that defines every Lenana man.</p>
+      </div>
+      <div class="houses-grid">
+        <div class="house-card" data-reveal>
+          <div class="house-number">House 01</div>
+          <div class="house-icon">🏰</div>
+          <div class="house-name">Mitchel House</div>
+          <div class="house-bar"></div>
+        </div>
+        <div class="house-card" data-reveal data-delay="1">
+          <div class="house-number">House 02</div>
+          <div class="house-icon">⚡</div>
+          <div class="house-name">Tomboya</div>
+          <div class="house-bar"></div>
+        </div>
+        <div class="house-card" data-reveal data-delay="2">
+          <div class="house-number">House 03</div>
+          <div class="house-icon">🌟</div>
+          <div class="house-name">Ronald Ngala</div>
+          <div class="house-bar"></div>
+        </div>
+        <div class="house-card" data-reveal data-delay="3">
+          <div class="house-number">House 04</div>
+          <div class="house-icon">🦁</div>
+          <div class="house-name">Kibaki</div>
+          <div class="house-bar"></div>
+        </div>
+        <div class="house-card" data-reveal data-delay="4">
+          <div class="house-number">House 05</div>
+          <div class="house-icon">🔥</div>
+          <div class="house-name">Kenyatta</div>
+          <div class="house-bar"></div>
+        </div>
+        <div class="house-card" data-reveal data-delay="5">
+          <div class="house-number">House 06</div>
+          <div class="house-icon">✊</div>
+          <div class="house-name">Mandela</div>
+          <div class="house-bar"></div>
+        </div>
+        <div class="house-card" data-reveal data-delay="1">
+          <div class="house-number">House 07</div>
+          <div class="house-icon">🌍</div>
+          <div class="house-name">Mumia</div>
+          <div class="house-bar"></div>
+        </div>
+        <div class="house-card" data-reveal data-delay="2">
+          <div class="house-number">House 08</div>
+          <div class="house-icon">⚔️</div>
+          <div class="house-name">James</div>
+          <div class="house-bar"></div>
+        </div>
+        <div class="house-card" data-reveal data-delay="3">
+          <div class="house-number">House 09</div>
+          <div class="house-icon">🛡️</div>
+          <div class="house-name">Kinyanjui</div>
+          <div class="house-bar"></div>
+        </div>
+        <div class="house-card" data-reveal data-delay="4">
+          <div class="house-number">House 10</div>
+          <div class="house-icon">🦅</div>
+          <div class="house-name">Moi</div>
+          <div class="house-bar"></div>
+        </div>
+        <div class="house-card" data-reveal data-delay="5">
+          <div class="house-number">House 11</div>
+          <div class="house-icon">📖</div>
+          <div class="house-name">Carey Francis</div>
+          <div class="house-bar"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDENT LIFE -->
+  <section id="student-life" class="section">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <div class="eyebrow">Life at Lenana</div>
+        <h2>More than a classroom</h2>
+        <p>Four years that shape character, discipline, brotherhood, and the relentless pursuit of excellence in every arena of life.</p>
+      </div>
+      <div class="g g-2" style="grid-template-rows:auto auto;margin-bottom:20px">
+        <div class="life-feature" data-reveal>
+          <div class="life-feature-bg"></div>
+          <div class="life-feature-content">
+            <span class="badge gold" style="margin-bottom:10px">Team Spirit</span>
+            <h3>Championship Sports Culture</h3>
+            <p style="color:var(--text-2);margin-top:8px;max-width:44ch;font-size:.95rem;line-height:1.6">National rugby champions for the eighth time. Athletics powerhouse. Football title holders. Lenana's playing fields are where legends are born.</p>
+          </div>
+        </div>
+        <div class="life-feature" data-reveal data-delay="1">
+          <div class="life-feature-bg life-feature-bg-2"></div>
+          <div class="life-feature-content">
+            <span class="badge blue" style="margin-bottom:10px">Competitive</span>
+            <h3>Debate, Drama & Oratory</h3>
+            <p style="color:var(--text-2);margin-top:8px;max-width:44ch;font-size:.95rem;line-height:1.6">Kenya Secondary School debate champions. The drama and music festivals that built public speakers and performers of note.</p>
+          </div>
+        </div>
+      </div>
+      <div class="g g-4">
+        <div class="life-card" data-reveal><div class="life-card-icon">🏉</div><h4>Rugby</h4><p>Home of the Lenana RFC — national champions eight times. Kenya's most decorated school rugby team, competing at national and regional level.</p><div class="club-tags"><span class="club-tag">Varsity</span><span class="club-tag">U19</span><span class="club-tag">Sevens</span></div></div>
+        <div class="life-card" data-reveal data-delay="1"><div class="life-card-icon">🏃</div><h4>Athletics</h4><p>Track and field champions across 100m, 400m, cross-country, and field events at national championships.</p><div class="club-tags"><span class="club-tag">Cross Country</span><span class="club-tag">Track</span></div></div>
+        <div class="life-card" data-reveal data-delay="2"><div class="life-card-icon">🎭</div><h4>Drama & Arts</h4><p>Award-winning school drama team at KCSE Drama Festivals, producing acclaimed stage performers and writers.</p><div class="club-tags"><span class="club-tag">Drama Club</span><span class="club-tag">Choir</span><span class="club-tag">Art</span></div></div>
+        <div class="life-card" data-reveal data-delay="3"><div class="life-card-icon">🏛️</div><h4>Student Leadership</h4><p>A proud tradition of student government, house captains, prefect system, and mentorship across all forms.</p><div class="club-tags"><span class="club-tag">Prefects</span><span class="club-tag">11 Houses</span><span class="club-tag">Council</span></div></div>
+        <div class="life-card" data-reveal data-delay="2"><div class="life-card-icon">🌱</div><h4>Environment Club</h4><p>Leading conservation efforts, tree-planting campaigns, and environmental awareness across Nairobi.</p><div class="club-tags"><span class="club-tag">Conservation</span><span class="club-tag">UNEP</span></div></div>
+        <div class="life-card" data-reveal data-delay="3"><div class="life-card-icon">🤝</div><h4>Community Service</h4><p>Outreach to surrounding communities through the Lenana School Foundation and volunteer initiatives.</p><div class="club-tags"><span class="club-tag">Foundation</span><span class="club-tag">Volunteerism</span></div></div>
+        <div class="life-card" data-reveal data-delay="4"><div class="life-card-icon">🎵</div><h4>Music & Choir</h4><p>National choir competition participants. Jazz, classical, and choral traditions thriving within the school.</p><div class="club-tags"><span class="club-tag">Choir</span><span class="club-tag">Jazz Band</span></div></div>
+        <div class="life-card" data-reveal data-delay="5"><div class="life-card-icon">🗣️</div><h4>Debate Society</h4><p>Preparing future lawyers, politicians, and leaders through formal competitive debate at the highest level.</p><div class="club-tags"><span class="club-tag">Nationals</span><span class="club-tag">MUN</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <div class="eyebrow">Visual Archive</div>
+        <h2>The Lenana Gallery</h2>
+        <p>A window into life at Lenana — campus, culture, sports, and the moments that define a school year. Click any image to enlarge.</p>
+      </div>
+      <div class="gallery-grid" data-reveal>
+        <!-- g1 — large hero -->
+        <div class="gallery-item" onclick="openLightbox('assets/g1.webp','Lenana School Campus')">
+          <img class="gallery-img" src="assets/g1.webp" alt="Lenana School Campus" loading="lazy" onerror="this.style.display='none';this.parentNode.querySelector('.gallery-placeholder').style.display='flex'" />
+          <div class="gallery-placeholder" style="display:none"><div class="gp-icon">🏫</div>Campus View</div>
+          <div class="gallery-overlay"><span class="gallery-caption">Lenana School Campus</span></div>
+        </div>
+        <!-- g2 -->
+        <div class="gallery-item" onclick="openLightbox('assets/g6.jpg','School Life')">
+          <img class="gallery-img" src="assets/g6.jpg" alt="School Life" loading="lazy" onerror="this.style.display='none';this.parentNode.querySelector('.gallery-placeholder').style.display='flex'" />
+          <div class="gallery-placeholder" style="display:none"><div class="gp-icon">📸</div>School Life</div>
+          <div class="gallery-overlay"><span class="gallery-caption">School Life</span></div>
+        </div>
+        <!-- g3 -->
+        <div class="gallery-item" onclick="openLightbox('assets/g7.webp','Academic Excellence')">
+          <img class="gallery-img" src="assets/g7.webp" alt="Academic Excellence" loading="lazy" onerror="this.style.display='none';this.parentNode.querySelector('.gallery-placeholder').style.display='flex'" />
+          <div class="gallery-placeholder" style="display:none"><div class="gp-icon">🎓</div>Academics</div>
+          <div class="gallery-overlay"><span class="gallery-caption">Academic Excellence</span></div>
+        </div>
+        <!-- g4 — wide -->
+        <div class="gallery-item" onclick="openLightbox('assets/g8.webp','Lenana Community')">
+          <img class="gallery-img" src="assets/g8.webp" alt="Lenana Community" loading="lazy" onerror="this.style.display='none';this.parentNode.querySelector('.gallery-placeholder').style.display='flex'" />
+          <div class="gallery-placeholder" style="display:none"><div class="gp-icon">🤝</div>Community</div>
+          <div class="gallery-overlay"><span class="gallery-caption">Lenana Community</span></div>
+        </div>
+        <!-- g5 -->
+        <div class="gallery-item" onclick="openLightbox('assets/g2.webp','Sports Glory')">
+          <img class="gallery-img" src="assets/g2.webp" alt="Sports Glory" loading="lazy" onerror="this.style.display='none';this.parentNode.querySelector('.gallery-placeholder').style.display='flex'" />
+          <div class="gallery-placeholder" style="display:none"><div class="gp-icon">🏆</div>Sports</div>
+          <div class="gallery-overlay"><span class="gallery-caption">Sports Glory</span></div>
+        </div>
+        <!-- g6 -->
+        <div class="gallery-item" onclick="openLightbox('assets/g3.jpg','Cultural Events')">
+          <img class="gallery-img" src="assets/g3.jpg" alt="Cultural Events" loading="lazy" onerror="this.style.display='none';this.parentNode.querySelector('.gallery-placeholder').style.display='flex'" />
+          <div class="gallery-placeholder" style="display:none"><div class="gp-icon">🎭</div>Culture</div>
+          <div class="gallery-overlay"><span class="gallery-caption">Cultural Events</span></div>
+        </div>
+        <!-- g7 -->
+        <div class="gallery-item" onclick="openLightbox('assets/g4.jpg','Innovation Hub')">
+          <img class="gallery-img" src="assets/g4.jpg" alt="Innovation Hub" loading="lazy" onerror="this.style.display='none';this.parentNode.querySelector('.gallery-placeholder').style.display='flex'" />
+          <div class="gallery-placeholder" style="display:none"><div class="gp-icon">🔬</div>Innovation</div>
+          <div class="gallery-overlay"><span class="gallery-caption">Innovation Hub</span></div>
+        </div>
+        <!-- g8 -->
+        <div class="gallery-item" onclick="openLightbox('assets/g5.webp','Student Leadership')">
+          <img class="gallery-img" src="assets/g5.webp" alt="Student Leadership" loading="lazy" onerror="this.style.display='none';this.parentNode.querySelector('.gallery-placeholder').style.display='flex'" />
+          <div class="gallery-placeholder" style="display:none"><div class="gp-icon">👑</div>Leadership</div>
+          <div class="gallery-overlay"><span class="gallery-caption">Student Leadership</span></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:28px;color:var(--muted);font-size:.88rem;font-style:italic">
+        More images coming soon · Gallery continuously updated
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">✕</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+  </div>
+
+  <!-- INNOVATION HUB -->
+  <section id="innovation" class="section" style="background:var(--bg-2)">
+    <div class="container">
+      <div class="innovation-header-area">
+        <div data-reveal>
+          <div class="sec-head">
+            <div class="eyebrow">Future Builders</div>
+            <h2>Innovation Hub</h2>
+            <p>Where Kenya's next generation of engineers, scientists, founders, and innovators learn to build the future. STEM, robotics, coding, and entrepreneurship — all under one roof.</p>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <span class="badge blue">STEM</span>
+            <span class="badge gold">Robotics</span>
+            <span class="badge maroon">Entrepreneurship</span>
+            <span class="badge blue">AI & Coding</span>
+          </div>
+        </div>
+        <div class="innov-visual" data-reveal data-delay="2">
+          <div class="innov-circuit"></div>
+          <div class="innov-glow-center"></div>
+          <div class="innov-hex">⬡</div>
+        </div>
+      </div>
+      <div class="g g-3">
+        <div class="innov-project-card" data-reveal><div class="ipc-number">01</div><div class="ipc-title">Robotics & Automation Lab</div><p class="ipc-desc">Student-built robots competing at national and pan-African robotics championships. Arduino, Raspberry Pi, and beyond.</p><div class="ipc-tags"><span class="ipc-tag">Arduino</span><span class="ipc-tag">Raspberry Pi</span><span class="ipc-tag">ROS</span></div></div>
+        <div class="innov-project-card" data-reveal data-delay="1"><div class="ipc-number">02</div><div class="ipc-title">Coding & Software Club</div><p class="ipc-desc">Web development, app creation, AI, and competitive programming. Students shipping real products from secondary school.</p><div class="ipc-tags"><span class="ipc-tag">Python</span><span class="ipc-tag">JavaScript</span><span class="ipc-tag">AI/ML</span></div></div>
+        <div class="innov-project-card" data-reveal data-delay="2"><div class="ipc-number">03</div><div class="ipc-title">Entrepreneurship & Business</div><p class="ipc-desc">Young founders programme connecting students with mentors, funding sources, and Nairobi's startup ecosystem.</p><div class="ipc-tags"><span class="ipc-tag">Startups</span><span class="ipc-tag">Mentorship</span><span class="ipc-tag">Pitching</span></div></div>
+        <div class="innov-project-card" data-reveal data-delay="3"><div class="ipc-number">04</div><div class="ipc-title">Environmental Science Research</div><p class="ipc-desc">Student-led research on climate, ecology, and sustainability — published in youth science journals.</p><div class="ipc-tags"><span class="ipc-tag">Climate</span><span class="ipc-tag">Research</span><span class="ipc-tag">Ecology</span></div></div>
+        <div class="innov-project-card" data-reveal data-delay="4"><div class="ipc-number">05</div><div class="ipc-title">Media & Digital Journalism</div><p class="ipc-desc">School podcast, YouTube channel, and digital newspaper run entirely by students for the Lenana community.</p><div class="ipc-tags"><span class="ipc-tag">Podcast</span><span class="ipc-tag">Video</span><span class="ipc-tag">Journalism</span></div></div>
+        <div class="innov-project-card" data-reveal data-delay="5"><div class="ipc-number">06</div><div class="ipc-title">Lenana AI Initiative</div><p class="ipc-desc">This very website is student-built. Integrating AI tools for school operations, tutoring, and digital heritage — a live demonstration powered by Groq.</p><div class="ipc-tags"><span class="ipc-tag">AI</span><span class="ipc-tag">Student-Built</span><span class="ipc-tag">Groq API</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LENANA AI -->
+  <section id="ai-section" class="section">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <div class="eyebrow">Powered by Groq AI</div>
+        <h2>Lenana AI Assistant</h2>
+        <p>An intelligent assistant for students, parents, alumni, and visitors — answering any question about Lenana School in real time, powered by the Groq API.</p>
+      </div>
+      <div class="ai-layout">
+        <div class="ai-info-panel" data-reveal>
+          <div class="card" style="margin-bottom:20px">
+            <span class="badge gold" style="margin-bottom:12px">AI-First School</span>
+            <h3>Ask anything about Lenana</h3>
+            <p>From school history and admissions to today's timetable and tomorrow's events — Lenana AI knows the school inside out.</p>
+          </div>
+          <div class="ai-feature-list">
+            <div class="ai-feature-item"><div class="ai-feature-icon">🎓</div><div><div class="af-title">Admissions Guidance</div><div class="af-desc">Step-by-step guidance on joining Lenana, KCPE cut-offs, and application timelines.</div></div></div>
+            <div class="ai-feature-item"><div class="ai-feature-icon">🏠</div><div><div class="af-title">School Houses</div><div class="af-desc">Information on all 11 houses — Mitchel, Tomboya, Ronald Ngala, Kibaki, Kenyatta, Mandela, Mumia, James, Kinyanjui, Moi, Carey Francis.</div></div></div>
+            <div class="ai-feature-item"><div class="ai-feature-icon">🏛️</div><div><div class="af-title">School History</div><div class="af-desc">Deep knowledge of Lenana's heritage, from 1949 to today — founded by Sir Prince Philip.</div></div></div>
+            <div class="ai-feature-item"><div class="ai-feature-icon">💬</div><div><div class="af-title">Always On</div><div class="af-desc">24/7 real-time support via Groq API for the global Lenana community.</div></div></div>
+          </div>
+          <div style="margin-top:20px;padding:18px 20px;border-radius:var(--r);background:rgba(255,255,255,.04);border:1px solid var(--line)">
+            <div style="font-size:.75rem;color:var(--subtle);font-family:var(--font-mono);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px">Powered by</div>
+            <div style="font-weight:700;font-size:.95rem;">Groq API <span style="color:var(--muted);font-weight:400;font-size:.85rem">— Ultra-fast AI inference</span></div>
+          </div>
+        </div>
+
+        <!-- Chat Panel -->
+        <div class="ai-chat-panel" data-reveal data-delay="2">
+          <div class="chat-topbar">
+            <div class="chat-avatar">L</div>
+            <div class="chat-topbar-info">
+              <div class="cti-name">Lenana AI</div>
+              <div class="cti-status">Online · Powered by Groq</div>
+            </div>
+            <div style="margin-left:auto"><span class="badge green">Live</span></div>
+          </div>
+
+          <div class="chat-messages" id="chatMessages">
+            <div class="msg-group">
+              <div class="chat-avatar-sm">L</div>
+              <div>
+                <div class="msg-bubble bot">Habari! I'm Lenana AI — your guide to everything about Lenana School. Founded in 1949 as the Duke of York School by Sir Prince Philip, we are now Kenya's No. 26 school nationally. Ask me anything!</div>
+                <div class="msg-time">Just now</div>
+              </div>
+            </div>
+            <div class="msg-group user">
+              <div>
+                <div class="msg-bubble user">Tell me about the school houses.</div>
+                <div class="msg-time" style="text-align:right">Visitor · Now</div>
+              </div>
+            </div>
+            <div class="msg-group">
+              <div class="chat-avatar-sm">L</div>
+              <div>
+                <div class="msg-bubble bot">Lenana has <strong>11 houses</strong>: Mitchel, Tomboya, Ronald Ngala, Kibaki, Kenyatta, Mandela, Mumia, James, Kinyanjui, Moi, and Carey Francis. Each house fosters brotherhood, leadership and competitive excellence!</div>
+                <div class="msg-time">Lenana AI · Now</div>
+              </div>
+            </div>
+            <div class="msg-group" id="typingIndicator" style="display:none">
+              <div class="chat-avatar-sm">L</div>
+              <div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>
+            </div>
+          </div>
+
+          <div id="aiErrorMsg" class="ai-error" style="margin:0 20px 10px;"></div>
+
+          <div class="chat-chips">
+            <span class="chat-chip" onclick="sendChip(this)">Admissions</span>
+            <span class="chat-chip" onclick="sendChip(this)">School History</span>
+            <span class="chat-chip" onclick="sendChip(this)">Houses</span>
+            <span class="chat-chip" onclick="sendChip(this)">Sports Teams</span>
+            <span class="chat-chip" onclick="sendChip(this)">Sanatorium</span>
+            <span class="chat-chip" onclick="sendChip(this)">Fees Structure</span>
+          </div>
+
+          <div class="chat-input-row">
+            <input class="chat-input" id="chatInput" type="text" placeholder="Ask Lenana AI anything…" aria-label="Message Lenana AI" onkeydown="if(event.key==='Enter') sendMessage()" />
+            <button class="btn btn-primary btn-icon" onclick="sendMessage()" aria-label="Send message">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SMART DASHBOARD -->
+  <section id="dashboard" class="section" style="background:var(--bg-2)">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <div class="eyebrow">Student Portal</div>
+        <h2>Smart Dashboard</h2>
+        <p>A unified command centre for Lenana students — assignments, notices, schedules, attendance, academic performance, and a direct Zeraki shortcut.</p>
+      </div>
+      <div class="dashboard-layout" data-reveal>
+        <div class="dash-sidebar">
+          <div class="dash-profile">
+            <div class="dash-avatar">S</div>
+            <div class="dash-name">Student Name</div>
+            <div class="dash-meta">Form 3 · Kenyatta House</div>
+            <div style="margin-top:12px"><span class="badge gold">Active Term</span></div>
+          </div>
+          <div class="card" style="padding:14px">
+            <div class="dash-nav">
+              <div class="dash-nav-item active"><span class="dash-nav-icon">📊</span> Dashboard</div>
+              <div class="dash-nav-item"><span class="dash-nav-icon">📝</span> Assignments<span class="dash-nav-badge">4</span></div>
+              <div class="dash-nav-item"><span class="dash-nav-icon">📢</span> Notices<span class="dash-nav-badge">2</span></div>
+              <div class="dash-nav-item"><span class="dash-nav-icon">📅</span> Timetable</div>
+              <div class="dash-nav-item"><span class="dash-nav-icon">✅</span> Attendance</div>
+              <div class="dash-nav-item"><span class="dash-nav-icon">📈</span> Performance</div>
+              <div class="dash-nav-item"><span class="dash-nav-icon">⚙️</span> Settings</div>
+            </div>
+          </div>
+          <div class="zeraki-card">
+            <div class="zc-logo">🔗</div>
+            <div class="zc-title">Zeraki Analytics</div>
+            <div class="zc-sub">Access your full academic profile, exam marks, and reports</div>
+            <a class="btn btn-ghost btn-sm" href="https://analytics.zeraki.app/" target="_blank" rel="noopener" style="width:100%;justify-content:center">Open Zeraki →</a>
+          </div>
+        </div>
+        <div class="dash-main">
+          <div class="dash-metrics">
+            <div class="dash-metric-card"><div class="dmc-label">Attendance</div><div class="dmc-value">98<span style="font-size:1.4rem">%</span></div><div class="dmc-trend">↑ 2% this term</div></div>
+            <div class="dash-metric-card"><div class="dmc-label">Avg. Grade</div><div class="dmc-value" style="color:var(--gold-2)">A</div><div class="dmc-trend">↑ B+ last term</div></div>
+            <div class="dash-metric-card"><div class="dmc-label">Assignments</div><div class="dmc-value">12</div><div class="dmc-trend" style="color:#ffcc44">4 pending</div></div>
+            <div class="dash-metric-card"><div class="dmc-label">Notices</div><div class="dmc-value">6</div><div class="dmc-trend" style="color:#f87171">2 unread</div></div>
+          </div>
+          <div class="dash-row">
+            <div class="dash-table-card">
+              <h4><span>📝 Pending Assignments</span><span class="badge maroon">4 Due Soon</span></h4>
+              <div class="assignment-row"><div class="ar-subject">Chemistry – Periodic Table Essay</div><div class="ar-due">Due: Tomorrow</div><div class="ar-status pending">Pending</div></div>
+              <div class="assignment-row"><div class="ar-subject">Mathematics – Calculus Set 3</div><div class="ar-due">Due: 2 days</div><div class="ar-status pending">Pending</div></div>
+              <div class="assignment-row"><div class="ar-subject">English – Literature Essay</div><div class="ar-due">Due: 3 days</div><div class="ar-status done">Submitted</div></div>
+              <div class="assignment-row"><div class="ar-subject">Biology – Cell Division Lab Report</div><div class="ar-due">Due: 4 days</div><div class="ar-status pending">Pending</div></div>
+              <div class="assignment-row"><div class="ar-subject">Physics – Wave Properties CAT</div><div class="ar-due">Due: Next week</div><div class="ar-status done">Done</div></div>
+            </div>
+            <div class="dash-table-card">
+              <h4><span>📢 School Notices</span><span class="badge gold">New</span></h4>
+              <div class="assignment-row"><div><div class="ar-subject">Term 2 Games Day</div><div class="ar-due">All students report to the main field at 7 AM Saturday</div></div></div>
+              <div class="assignment-row"><div><div class="ar-subject">Prize Giving Day — Preparations</div><div class="ar-due">Blazers mandatory. See Deputy Principal notice board</div></div></div>
+              <div class="assignment-row"><div><div class="ar-subject">KCSE Mock Examination Schedule</div><div class="ar-due">Form 4 timetable released — check Zeraki for details</div></div></div>
+              <div class="assignment-row"><div><div class="ar-subject">Library Book Returns — Deadline</div><div class="ar-due">End of term book return deadline: Friday 16:00</div></div></div>
+            </div>
+          </div>
+          <div class="dash-table-card">
+            <h4><span>📅 Today's Timetable</span><span style="color:var(--muted);font-weight:400;font-size:.82rem">Form 3 · Monday</span></h4>
+            <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:4px">
+              <div style="padding:12px;border-radius:12px;background:rgba(107,16,40,.25);border:1px solid rgba(170,36,69,.2);text-align:center"><div style="font-size:.68rem;color:var(--muted);font-family:var(--font-mono)">07:00</div><div style="font-weight:700;font-size:.82rem;margin-top:4px">Math</div></div>
+              <div style="padding:12px;border-radius:12px;background:rgba(60,120,220,.15);border:1px solid rgba(60,120,220,.25);text-align:center"><div style="font-size:.68rem;color:var(--muted);font-family:var(--font-mono)">08:00</div><div style="font-weight:700;font-size:.82rem;margin-top:4px">Chemistry</div></div>
+              <div style="padding:12px;border-radius:12px;background:rgba(0,160,80,.12);border:1px solid rgba(0,160,80,.2);text-align:center"><div style="font-size:.68rem;color:var(--muted);font-family:var(--font-mono)">09:00</div><div style="font-weight:700;font-size:.82rem;margin-top:4px">English</div></div>
+              <div style="padding:12px;border-radius:12px;background:rgba(200,100,0,.12);border:1px solid rgba(200,100,0,.2);text-align:center"><div style="font-size:.68rem;color:var(--muted);font-family:var(--font-mono)">10:00</div><div style="font-weight:700;font-size:.82rem;margin-top:4px">Break</div></div>
+              <div style="padding:12px;border-radius:12px;background:rgba(60,120,220,.15);border:1px solid rgba(60,120,220,.25);text-align:center"><div style="font-size:.68rem;color:var(--muted);font-family:var(--font-mono)">10:30</div><div style="font-weight:700;font-size:.82rem;margin-top:4px">Biology</div></div>
+              <div style="padding:12px;border-radius:12px;background:rgba(107,16,40,.25);border:1px solid rgba(170,36,69,.2);text-align:center"><div style="font-size:.68rem;color:var(--muted);font-family:var(--font-mono)">11:30</div><div style="font-weight:700;font-size:.82rem;margin-top:4px">Physics</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALUMNI -->
+  <section id="alumni" class="section">
+    <div class="container">
+      <div class="alumni-banner" data-reveal>
+        <div class="alumni-banner-content">
+          <div class="eyebrow" style="display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);margin-bottom:16px"><div style="width:28px;height:1px;background:var(--gold)"></div>Alumni Legacy</div>
+          <h2>The men Lenana made</h2>
+          <p>Heads of state. CEOs. Olympians. Generals. Scientists. Writers. Lenana alumni lead Kenya and the world — united by one school, one motto, and one standard of excellence.</p>
+          <a class="btn btn-gold" href="#">Join the Alumni Network</a>
+        </div>
+      </div>
+      <div class="g g-4">
+        <div class="alumni-card" data-reveal><div class="alumni-avatar">A</div><div><div class="alumni-name">Alumnus Name</div><div class="alumni-year">Class of 1985</div></div><div class="alumni-achievement">Distinguished leader in government and public service, rising to cabinet-level office after a distinguished career spanning three decades.</div><span class="alumni-field">Government & Policy</span></div>
+        <div class="alumni-card" data-reveal data-delay="1"><div class="alumni-avatar" style="background:linear-gradient(135deg,#1a3050,#2a5090)">B</div><div><div class="alumni-name">Alumnus Name</div><div class="alumni-year">Class of 1992</div></div><div class="alumni-achievement">Tech entrepreneur and founder of East Africa's most successful fintech startup, connecting millions to digital financial services.</div><span class="alumni-field">Technology & Finance</span></div>
+        <div class="alumni-card" data-reveal data-delay="2"><div class="alumni-avatar" style="background:linear-gradient(135deg,#0e3018,#1a5028)">C</div><div><div class="alumni-name">Alumnus Name</div><div class="alumni-year">Class of 1998</div></div><div class="alumni-achievement">World-class physician and researcher whose medical breakthroughs have improved healthcare outcomes for millions across sub-Saharan Africa.</div><span class="alumni-field">Medicine & Research</span></div>
+        <div class="alumni-card" data-reveal data-delay="3"><div class="alumni-avatar" style="background:linear-gradient(135deg,#2a1a00,#504010)">D</div><div><div class="alumni-name">Alumnus Name</div><div class="alumni-year">Class of 2003</div></div><div class="alumni-achievement">Olympic-level athlete who brought Kenya international sporting glory, carrying Lenana's tradition of athletic excellence to the world stage.</div><span class="alumni-field">Athletics & Sport</span></div>
+      </div>
+      <div style="margin-top:50px;text-align:center" data-reveal>
+        <div class="ornament" style="margin-bottom:30px"><div class="ornament-line"></div><div class="ornament-diamond"></div><div class="ornament-line rev"></div></div>
+        <p style="color:var(--muted);max-width:60ch;margin-inline:auto;line-height:1.8;font-family:var(--font-display);font-size:1.1rem;font-style:italic">"The Lenana alumni directory will feature searchable profiles, verified career achievements, and a mentorship matching system — coming in Phase 2."</p>
+        <div style="display:flex;gap:14px;justify-content:center;margin-top:28px;flex-wrap:wrap">
+          <a class="btn btn-ghost" href="#">Register as Alumni</a>
+          <a class="btn btn-primary" href="#">Alumni Foundation</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSROOM -->
+  <section id="newsroom" class="section" style="background:var(--bg-2)">
+    <div class="container">
+      <div class="sec-head" data-reveal style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px">
+        <div>
+          <div class="eyebrow">Latest from Lenana</div>
+          <h2>Newsroom</h2>
+          <p>Events, achievements, announcements, match reports, and stories from the Lenana community.</p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="#" style="white-space:nowrap;flex-shrink:0">All Stories →</a>
+      </div>
+      <div class="news-featured" data-reveal>
+        <div class="news-main-card">
+          <div class="nmcard-img-wrap">
+            <img class="nmcard-img" src="assets/lenana.rugby.webp" alt="Lenana Wins National Rugby Championship" loading="lazy" onerror="this.parentNode.innerHTML='<div class=\'nmcard-placeholder\'>🏆</div>'" />
+            <div class="nmcard-overlay"></div>
+          </div>
+          <div class="nmcard-content">
+            <div class="nmcard-cat">🏆 Sports — Featured</div>
+            <div class="nmcard-title">Lenana Wins National Rugby Championship for the Eighth Time</div>
+            <div class="nmcard-meta">3 days ago · Sports Desk</div>
+          </div>
+        </div>
+        <div class="news-side-cards">
+          <div class="news-side-card"><div class="nsc-cat">🎓 Academics</div><div class="nsc-title">Lenana Student Tops National KCSE with A Plain — Full Story Inside</div><div class="nsc-meta">1 week ago · Academic Affairs</div></div>
+          <div class="news-side-card"><div class="nsc-cat">🔬 Innovation</div><div class="nsc-title">Lenana Robotics Team Qualifies for Pan-African Championship in Cairo</div><div class="nsc-meta">2 weeks ago · Innovation Hub</div></div>
+          <div class="news-side-card"><div class="nsc-cat">📅 Events</div><div class="nsc-title">Prize Giving Day 2024 — Programme, Guests, and Highlights</div><div class="nsc-meta">This Month · School Administration</div></div>
+        </div>
+      </div>
+      <div class="news-grid-cards" data-reveal data-delay="1">
+        <div class="news-card"><div class="news-card-thumb">🏃</div><div class="news-card-body"><div class="ncb-cat">Athletics</div><div class="ncb-title">Lenana Claims Six Medals at Kenya Secondary School Athletics Championships</div><div class="ncb-meta">Sports Desk · 3 weeks ago</div></div></div>
+        <div class="news-card"><div class="news-card-thumb">🎭</div><div class="news-card-body"><div class="ncb-cat">Drama & Arts</div><div class="ncb-title">School Drama Team Advances to National Festival Finals in Mombasa</div><div class="ncb-meta">Arts Desk · 1 month ago</div></div></div>
+        <div class="news-card"><div class="news-card-thumb">🌍</div><div class="news-card-body"><div class="ncb-cat">Community</div><div class="ncb-title">Lenana Foundation Builds Library for Neighbouring Primary School</div><div class="ncb-meta">Community Affairs · 1 month ago</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="contact-layout">
+        <div class="contact-info" data-reveal>
+          <div>
+            <div class="eyebrow" style="display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2);margin-bottom:16px"><div style="width:28px;height:1px;background:var(--gold)"></div>Get in Touch</div>
+            <h2>Contact Lenana School</h2>
+            <p>For admissions enquiries, alumni affairs, events, partnerships, media, and general communications — reach us through the official channels below.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div class="contact-detail"><div class="cd-icon">📍</div><div><div class="cd-label">Address</div><div class="cd-value">Lenana Road, Hurlingham, Nairobi, Kenya</div></div></div>
+            <div class="contact-detail"><div class="cd-icon">📞</div><div><div class="cd-label">Phone</div><div class="cd-value">+254 (0) — Principal's Office</div></div></div>
+            <div class="contact-detail"><div class="cd-icon">✉️</div><div><div class="cd-label">Email</div><div class="cd-value">info@lenanaschool.ac.ke</div></div></div>
+            <div class="contact-detail"><div class="cd-icon">🌐</div><div><div class="cd-label">Admissions</div><div class="cd-value">admissions@lenanaschool.ac.ke</div></div></div>
+            <div class="contact-detail"><div class="cd-icon">📊</div><div><div class="cd-label">Zeraki Analytics</div><div class="cd-value"><a href="https://analytics.zeraki.app/" target="_blank" rel="noopener" style="color:var(--gold-2)">analytics.zeraki.app</a></div></div></div>
+          </div>
+          <div class="placeholder" style="min-height:200px"><div><div class="ph-icon">🗺️</div><strong>Campus Map</strong><span>Interactive Google Maps embed — Lenana Road, Hurlingham, Nairobi</span></div></div>
+        </div>
+        <div class="contact-form" data-reveal data-delay="2">
+          <h3>Send a message</h3>
+          <div class="form-row">
+            <div class="form-group"><label class="form-label">Full Name</label><input class="form-input" type="text" placeholder="Your name" /></div>
+            <div class="form-group"><label class="form-label">Email Address</label><input class="form-input" type="email" placeholder="your@email.com" /></div>
+          </div>
+          <div class="form-group"><label class="form-label">Subject</label><input class="form-input" type="text" placeholder="e.g. Admissions Enquiry" /></div>
+          <div class="form-group"><label class="form-label">Enquiry Type</label>
+            <select class="form-input">
+              <option value="">Select enquiry type</option>
+              <option>Admissions</option>
+              <option>Alumni Affairs</option>
+              <option>Media & Press</option>
+              <option>Partnerships & Sponsorship</option>
+              <option>General Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Message</label><textarea class="form-input" placeholder="Write your message here…"></textarea></div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center">Send Message</button>
+          <p style="font-size:.78rem;color:var(--subtle);margin-top:12px;text-align:center">We aim to respond to all messages within 2 business days.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <img src="assets/sch.logo/lenanalogo.png" alt="Lenana School" onerror="this.style.display='none'" />
+            <strong>Lenana School</strong>
+          </div>
+          <p class="footer-brand-desc">Founded 1949 as the Duke of York School by Sir Prince Philip. Reborn 1967 as Lenana School. 77 years of excellence, leadership, and the relentless pursuit of <em>Nihil Praeter Optimum</em>. National Position No. 26 out of 5,000+ schools.</p>
+          <div class="footer-socials">
+            <div class="footer-social-btn" title="Facebook" style="cursor:default;opacity:.4">f</div>
+            <div class="footer-social-btn" title="X / Twitter" style="cursor:default;opacity:.4">𝕏</div>
+            <a class="footer-social-btn" href="https://www.instagram.com/lenana._.school/" target="_blank" rel="noopener" title="Instagram">✦</a>
+            <div class="footer-social-btn" title="YouTube" style="cursor:default;opacity:.4">▶</div>
+            <div class="footer-social-btn" title="LinkedIn" style="cursor:default;opacity:.4">in</div>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Explore</div>
+          <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About the School</a>
+            <a href="#museum">Digital Museum</a>
+            <a href="#academics">Academics</a>
+            <a href="#houses">School Houses</a>
+            <a href="#student-life">Student Life</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#innovation">Innovation Hub</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Community</div>
+          <div class="footer-links">
+            <a href="#alumni">Alumni Network</a>
+            <a href="#newsroom">Newsroom</a>
+            <a href="#dashboard">Student Dashboard</a>
+            <a href="#ai-section">Lenana AI</a>
+            <a href="https://analytics.zeraki.app/" target="_blank" rel="noopener">Zeraki Analytics</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Information</div>
+          <div class="footer-links">
+            <a href="#contact">Contact Us</a>
+            <a href="#">Admissions</a>
+            <a href="#">Fees Structure</a>
+            <a href="#">Term Dates</a>
+            <a href="#">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Lenana School. All rights reserved. Lenana Road, Hurlingham, Nairobi.</p>
+        <div class="footer-motto">Nihil Praeter Optimum</div>
+        <p style="font-size:.75rem;color:var(--subtle)">Built with pride by a Lenana student · v3 Enhanced</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating AI button -->
+  <button class="float-ai-btn" id="floatAiBtn" aria-label="Open Lenana AI">
+    <svg viewBox="0 0 24 24"><path d="M12 3C6.48 3 2 6.88 2 11.67c0 2.58 1.31 4.89 3.39 6.47L4 21l3.34-1.93c1.42.4 2.96.62 4.66.62 5.52 0 10-3.88 10-8.67S17.52 3 12 3zm1 13h-2v-2h2v2zm1.07-4.75-.9.92c-.73.74-1.17 1.32-1.17 2.83h-2v-.5c0-1.11.44-2.11 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.4 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+  </button>
+
+  <!-- ═══════════════════════════════════════════════════════
+       JAVASCRIPT
+  ═══════════════════════════════════════════════════════ -->
+  <script>
+  /* ── INTRO PARTICLES ── */
+  (function initParticles() {
+    const canvas = document.getElementById('intro-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let W, H, particles = [];
+    function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+    resize();
+    window.addEventListener('resize', resize);
+    function mkParticle() {
+      return { x: Math.random()*W, y: Math.random()*H, r: Math.random()*2+.3, vx:(Math.random()-.5)*.4, vy:(Math.random()-.5)*.4, alpha: Math.random()*.5+.1, color: Math.random()>.6?'#c8993a':'#8b1a35' };
+    }
+    for (let i=0;i<100;i++) particles.push(mkParticle());
+    function draw() {
+      ctx.clearRect(0,0,W,H);
+      particles.forEach(p => {
+        p.x+=p.vx; p.y+=p.vy;
+        if(p.x<0||p.x>W) p.vx*=-1;
+        if(p.y<0||p.y>H) p.vy*=-1;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle=p.color; ctx.globalAlpha=p.alpha; ctx.fill();
+      });
+      ctx.globalAlpha=1;
+    }
+    let raf;
+    function loop(){draw();raf=requestAnimationFrame(loop);}
+    loop();
+    window._stopParticles=()=>cancelAnimationFrame(raf);
+  })();
+
+  /* ── INTRO COUNTER ── */
+  (function introCounter() {
+    const el = document.getElementById('intro-pct');
+    if (!el) return;
+    const dur=2600, start=performance.now();
+    function tick(now) {
+      const p=Math.min((now-start)/dur,1);
+      el.textContent=Math.round(p*100)+'%';
+      if(p<1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  /* ── INTRO DISMISS ── */
+  window.addEventListener('load', function() {
+    const intro = document.getElementById('intro');
+    setTimeout(() => {
+      intro.classList.add('fade-out');
+      if (window._stopParticles) window._stopParticles();
+      setTimeout(() => { intro.style.display='none'; try{intro.remove();}catch(e){} }, 1000);
+    }, 3200);
+  });
+
+  /* ── SCROLL PROGRESS ── */
+  const scrollBar = document.getElementById('scrollProgress');
+  window.addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    scrollBar.style.width = (window.scrollY/max*100)+'%';
+  }, {passive:true});
+
+  /* ── STICKY NAV ── */
+  const navEl = document.getElementById('nav');
+  window.addEventListener('scroll', () => { navEl.classList.toggle('scrolled', window.scrollY > 20); }, {passive:true});
+
+  /* ── HAMBURGER / DRAWER ── */
+  const hamburger = document.getElementById('hamburger');
+  const navDrawer = document.getElementById('navDrawer');
+  function closeDrawer() {
+    hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded','false');
+    navDrawer.classList.remove('open');
+    document.body.style.overflow='';
+  }
+  hamburger.addEventListener('click', () => {
+    const open = hamburger.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open);
+    navDrawer.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  /* ── ACTIVE NAV LINK ── */
+  const sections = [...document.querySelectorAll('section[id], div[id="timeline-section"]')];
+  const navLinks = [...document.querySelectorAll('.nav-links a')];
+  const secIO = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach(a => a.classList.remove('active'));
+      const match = navLinks.find(a => { const h=a.getAttribute('href'); return h && h.slice(1)===entry.target.id; });
+      if (match) match.classList.add('active');
+    });
+  }, {rootMargin:'-35% 0px -55% 0px', threshold:0});
+  sections.forEach(s => secIO.observe(s));
+
+  /* ── SCROLL REVEAL ── */
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const revealIO = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } });
+  }, {threshold:0.07});
+  revealEls.forEach(el => revealIO.observe(el));
+
+  /* ── COUNT-UP ── */
+  function countUp(el) {
+    const target=+el.dataset.target, dur=1500, start=performance.now();
+    const tick=(now)=>{
+      const p=Math.min((now-start)/dur,1);
+      const ease=1-Math.pow(1-p,3);
+      el.textContent=Math.floor(ease*target).toLocaleString();
+      if(p<1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  const countEls = document.querySelectorAll('.count');
+  const countIO = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting){countUp(e.target);countIO.unobserve(e.target);} });
+  }, {threshold:0.5});
+  countEls.forEach(el => countIO.observe(el));
+
+  /* ── FLOAT AI BUTTON ── */
+  document.getElementById('floatAiBtn').addEventListener('click', () => {
+    document.getElementById('ai-section').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
+  /* ── TIMELINE INTERACTION ── */
+  document.querySelectorAll('.tl-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.tl-item').forEach(i=>i.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
+
+  /* ── DASHBOARD NAV ── */
+  document.querySelectorAll('.dash-nav-item').forEach(item => {
+    item.addEventListener('click', () => {
+      document.querySelectorAll('.dash-nav-item').forEach(i=>i.classList.remove('active'));
+      item.classList.add('active');
+    });
+  });
+
+  /* ── PERF BARS ── */
+  const perfIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.perf-bar-fill').forEach((bar,i) => {
+          const w = bar.style.width; bar.style.width='0%';
+          setTimeout(()=>{bar.style.transition='width 1.2s cubic-bezier(.4,0,.2,1)';bar.style.width=w;},i*100);
+        });
+        perfIO.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.2});
+  document.querySelectorAll('.perf-card').forEach(el => perfIO.observe(el));
+
+  /* ── GALLERY LIGHTBOX ── */
+  function openLightbox(src, alt) {
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lightboxImg');
+    img.src = src; img.alt = alt || '';
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(e) {
+    if (!e || e.target === document.getElementById('lightbox') || e.currentTarget.classList.contains('lightbox-close')) {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+  document.addEventListener('keydown', e => { if(e.key==='Escape') closeLightbox({target:document.getElementById('lightbox')}); });
+
+  /* ── IMG FALLBACK ── */
+  document.querySelectorAll('img').forEach(img => {
+    img.addEventListener('error', () => { if (!img.getAttribute('onerror')) img.style.display='none'; });
+  });
+
+  /* ═══════════════════════════════════════════════════════════
+     GROQ AI CHAT — REAL API INTEGRATION
+  ═══════════════════════════════════════════════════════════ */
+  const GROQ_API_KEY = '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';
+  const GROQ_MODEL   = 'llama3-8b-8192';
+
+  const SYSTEM_PROMPT = `You are Lenana AI, the official intelligent assistant for Lenana School in Nairobi, Kenya. You know everything about the school and answer in a friendly, informative, and proud tone.
+
+KEY FACTS ABOUT LENANA SCHOOL:
+- Full name: Lenana School
+- Location: Lenana Road, Hurlingham, Nairobi, Kenya
+- Founded: 1949 as the Duke of York School by Sir Prince Philip from the House of York
+- Renamed: 1967 as Lenana School, in honour of Chief Lenana (Olonana), the great Maasai Laibon
+- School motto: Nihil Praeter Optimum (Nothing but the best)
+- Type: National boys' boarding school
+- KCSE National Position: No. 26 out of over 5,000 secondary schools in Kenya
+- Years of excellence: 77 years
+- School motto in English: Nothing but the best
+
+THE 11 SCHOOL HOUSES:
+1. Mitchel House  2. Tomboya  3. Ronald Ngala  4. Kibaki  5. Kenyatta
+6. Mandela  7. Mumia  8. James  9. Kinyanjui  10. Moi  11. Carey Francis
+
+ACADEMICS:
+- 8+ departments: Sciences, Mathematics, Humanities, Languages & Literature, Technology & Computing, Creative & Performing Arts, Physical Education & Sports, Health & Wellness
+- KCSE top subjects: Mathematics (94%), Biology (91%), Chemistry (89%), English (87%), Physics (86%), Kiswahili (85%)
+- Library: 35,000+ volumes
+- 5 state-of-the-art laboratories
+
+HEALTH:
+- Level 3 Sanatorium — one of the finest in Kenya's secondary school system, 24/7 medical care
+
+SPORTS:
+- Rugby: National champions 8 times — most decorated school rugby team in Kenya
+- Athletics: Track and field champions nationally
+- Football, basketball, cricket, and more
+
+STUDENT LIFE:
+- 80+ clubs and societies
+- Drama, Music, Debate (national champions), Environment Club, Community Service
+- Annual events: Prize Giving Day, Sports Day, Drama Festival, Games Day
+
+ADMISSIONS:
+- Through Kenya National Examinations Council (KNEC) placement for top KCPE performers
+- Contact admissions@lenanaschool.ac.ke
+
+TECHNOLOGY:
+- Zeraki Analytics portal: https://analytics.zeraki.app/
+- Instagram: @lenana._.school
+
+ALUMNI:
+- 35,000+ alumni worldwide
+- Heads of state, CEOs, Olympians, generals, scientists
+
+Keep answers concise (2-4 sentences), accurate, and enthusiastic about Lenana. If asked something you don't know, direct them to contact the school directly.`;
+
+  const chatHistory = [];
+
+  function appendMsg(text, type) {
+    const box = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = 'msg-group' + (type==='user' ? ' user' : '');
+    if (type==='user') {
+      div.innerHTML = `<div><div class="msg-bubble user">${text}</div></div>`;
+    } else {
+      div.innerHTML = `<div class="chat-avatar-sm">L</div><div><div class="msg-bubble bot">${text}</div></div>`;
+    }
+    const typing = document.getElementById('typingIndicator');
+    if (typing) box.insertBefore(div, typing);
+    else box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  async function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const errEl = document.getElementById('aiErrorMsg');
+    const text  = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    errEl.style.display = 'none';
+
+    appendMsg(text, 'user');
+    chatHistory.push({role:'user', content: text});
+
+    const typing = document.getElementById('typingIndicator');
+    if (typing) typing.style.display = 'flex';
+    document.getElementById('chatMessages').scrollTop = 9999;
+
+    try {
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + GROQ_API_KEY
+        },
+        body: JSON.stringify({
+          model: GROQ_MODEL,
+          max_tokens: 400,
+          temperature: 0.7,
+          messages: [
+            {role: 'system', content: SYSTEM_PROMPT},
+            ...chatHistory.slice(-8)
+          ]
+        })
+      });
+
+      if (!res.ok) {
+        const err = await res.json().catch(()=>({}));
+        throw new Error(err.error?.message || 'API error ' + res.status);
+      }
+
+      const data = await res.json();
+      const reply = data.choices?.[0]?.message?.content || "I'm sorry, I couldn't get a response. Please try again.";
+      chatHistory.push({role:'assistant', content: reply});
+
+      if (typing) typing.style.display = 'none';
+      appendMsg(reply, 'bot');
+    } catch (err) {
+      if (typing) typing.style.display = 'none';
+      const fallback = getFallback(text);
+      appendMsg(fallback, 'bot');
+      chatHistory.push({role:'assistant', content: fallback});
+    }
+  }
+
+  function getFallback(msg) {
+    const m = msg.toLowerCase();
+    if (m.includes('admiss') || m.includes('join') || m.includes('apply')) return "Admissions to Lenana are managed through KNEC placement for top KCPE performers. Contact admissions@lenanaschool.ac.ke for details.";
+    if (m.includes('house') || m.includes('mitchel') || m.includes('tomboya') || m.includes('kenyatta') || m.includes('mandela')) return "Lenana has 11 houses: Mitchel, Tomboya, Ronald Ngala, Kibaki, Kenyatta, Mandela, Mumia, James, Kinyanjui, Moi, and Carey Francis — each a brotherhood of excellence.";
+    if (m.includes('histor') || m.includes('found') || m.includes('philip') || m.includes('duke') || m.includes('1949')) return "Lenana School was founded in 1949 as the Duke of York School by Sir Prince Philip from the House of York. It was renamed Lenana School in 1967, honouring Chief Lenana, the great Maasai Laibon.";
+    if (m.includes('kcse') || m.includes('rank') || m.includes('position') || m.includes('position')) return "Lenana School holds a national KCSE position of No. 26 out of over 5,000 secondary schools in Kenya — a testament to our academic excellence.";
+    if (m.includes('sanator') || m.includes('hospital') || m.includes('health') || m.includes('medical')) return "Lenana has a fully accredited Level 3 Sanatorium — one of the finest medical facilities in any Kenyan secondary school, providing 24/7 healthcare for all students.";
+    if (m.includes('sport') || m.includes('rugby') || m.includes('footbal') || m.includes('athlet')) return "Lenana is a national rugby champion — 8 times! We also dominate in athletics, football, and basketball. Our sports culture is legendary.";
+    if (m.includes('fee') || m.includes('cost') || m.includes('pay')) return "For the most current fee structure, contact the school bursar directly or check the Zeraki Analytics portal at analytics.zeraki.app.";
+    if (m.includes('club') || m.includes('societ') || m.includes('activ')) return "Lenana has 80+ clubs: Debate, Drama, Choir, Rugby, Football, Robotics, Coding Club, Environment Club, and many more. Every student is encouraged to join at least one!";
+    if (m.includes('zeraki')) return "Access Zeraki Analytics at analytics.zeraki.app. Your login credentials are issued by the school's administration.";
+    return "Habari! Lenana School — founded 1949 by Sir Prince Philip — is Kenya's No. 26 school nationally. We have 11 houses, 80+ clubs, a Level 3 Sanatorium, and a legacy of Nothing but the Best. What else would you like to know?";
+  }
+
+  function sendChip(el) {
+    document.getElementById('chatInput').value = 'Tell me about ' + el.textContent;
+    sendMessage();
+  }
+  </script>
+</body>
+</html>
